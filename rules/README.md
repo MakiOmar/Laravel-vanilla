@@ -1,45 +1,48 @@
-# Laravel house rules for Cursor
+# Laravel engineering rules for AI agents
 
-Rules extracted from the Laravel Vanilla reference, filtered down to what holds for
-**any Laravel 11/12 application**. Everything tied to a particular codebase was removed:
-no project file paths, no per-project counts, no critique, no verdicts on anyone's code.
+One rule set, tool-agnostic. Plain Markdown, no frontmatter, no editor-specific syntax.
 
-Two kinds of rule live here:
+## What is in the archive
 
-- `rules/` are unconditional. Copy them into `.cursor/rules/` and they apply to every
-  project you open.
-- `optional-rules/` only make sense if the project uses that thing (Spatie permissions,
-  localized content, module feature flags). Copy one in only when it applies.
+```
+AGENTS.md            the whole rule set in one file, the primary artifact
+rules/               the same rules split by area, if you prefer modular files
+optional-rules/      three groups that apply only to some projects
+adapters/            one-line shims for tools that do not read AGENTS.md natively
+```
 
 ## Install
 
-```
-cp -r rules/*  <project>/.cursor/rules/
-```
+Copy `AGENTS.md` to the repository root. That is it for agents that read it natively: Codex,
+Cursor, Copilot CLI, OpenCode, Qwen Code, and Claude Code when no `CLAUDE.md` is present.
 
-Copy the `optional-rules/` files you need the same way, into the same folder.
+For the rest:
 
-Cursor reads the YAML frontmatter at the top of each `.mdc`:
+- **Claude Code with an existing `CLAUDE.md`:** put `@AGENTS.md` at the top of that file.
+- **Gemini CLI:** add `AGENTS.md` to `context.fileName`, or copy `adapters/GEMINI.md` as
+  `GEMINI.md`. Choose one, not both.
+- **Anything with a custom instruction path:** point it at `AGENTS.md`.
 
-- `alwaysApply: true` means the rule is in context on every request. Only `00-laravel-core.mdc`
-  uses it, and that is deliberate: every other file is scoped by `globs` so it loads only
-  when a matching file is being edited.
-- `globs` are comma-separated path patterns relative to the project root.
-- `description` is what Cursor shows when the rule is picked manually.
+Verify against your tool's own documentation before relying on it, since discovery rules change
+between versions.
 
-If you prefer one file instead of many, `laravel-house-rules.md` at the root is the whole
-set in one document. It is plain Markdown, so it also works pasted into `AGENTS.md` or
-`CLAUDE.md`, or attached to a prompt as reference.
+## Why a single file and not per-area files
 
-## Why these rules and not others
+Agents read the instruction file they find. Splitting the rules into ten files only helps if the
+agent supports scoped loading, and most do not: they either read one file or read none. So
+`AGENTS.md` carries everything, grouped by area, and `rules/` exists for humans, for tools that
+do support per-file rules, and for splitting into nested `AGENTS.md` files in a monorepo
+(subproject file nearest the edited code wins).
 
-Each rule states the failure it prevents. They are not style preferences: every one of them
-maps to a bug class that shows up in production (silent nulls after `config:cache`, N+1s
-hidden inside helpers, cached 404s outliving records, uploads that execute, migrations that
-cannot be reversed).
+## Monorepos
 
-Where the reference states an opinion rather than a framework requirement, the rule says so
-in its reason line. Opinions are still rules here, because a consistent codebase beats a
-locally optimal one, but you should know which ones you are free to overrule.
+`AGENTS.md` is discovered by walking the directory tree, and the nearest file wins. Keep the
+shared rules in the root file and add a short nested `AGENTS.md` in a subproject only for what
+differs there: its own build commands, its own traps.
+
+## Scope of these rules
+
+Every rule is framework-level Laravel 11/12. Nothing here is tied to a particular codebase,
+package or editor. The three files in `optional-rules/` are the only conditional ones.
 
 Generated 2026-12-18.
