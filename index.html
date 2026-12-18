@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel Vanilla Architecture &amp; Users CRUD Documentation</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Core Concepts</div>
+            <a class="nav-link" href="#strict-mode">1. Strict Mode vs. Spatie Roles</a>
+            <a class="nav-link" href="#blade-props">2. Blade Component Props (:href)</a>
+            <a class="nav-link" href="#query-invariance">3. Query Count Invariance</a>
+            <a class="nav-link" href="#rbac">4. What is RBAC?</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Security &amp; Infrastructure</div>
+            <a class="nav-link" href="#noindex">5. NoIndex &amp; Cache-Control</a>
+            <a class="nav-link" href="#rate-limits">6. Config &amp; Named Rate Limiters</a>
+            <a class="nav-link" href="#routes">7. Separated CRUD Routes</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Users &amp; Roles Module</div>
+            <a class="nav-link" href="#policy-requests">8. Policy &amp; FormRequests</a>
+            <a class="nav-link" href="#actions-jobs">9. Actions &amp; Async Job</a>
+            <a class="nav-link" href="#controller">10. Thin UserController</a>
+            <a class="nav-link" href="#views">11. Shared UI &amp; Blade Views</a>
+            <a class="nav-link" href="#app-js">12. Interactive app.js</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Database &amp; Testing</div>
+            <a class="nav-link" href="#migrations">13. Users Table Indexes</a>
+            <a class="nav-link" href="#testing">14. Feature Tests &amp; Debugging</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Production Architecture Reference</span>
+            <h1>Laravel Vanilla: Multi-Frontend Architecture &amp; Users CRUD</h1>
+            <p>Complete reference compiled from our session covering strict Eloquent mode, Spatie Permission RBAC, separated Admin CRUD routes, bulk actions, custom confirmation dialogs, rate limiting, noindex middleware, and automated query-count testing.</p>
+        </header>
+
+        <section id="strict-mode">
+            <h2>1. Strict Mode vs. Spatie <code>roles</code> Relation</h2>
+            <p>When <code>Model::shouldBeStrict(! $this-&gt;app-&gt;isProduction())</code> is enabled, accessing <code>auth()-&gt;user()-&gt;roles-&gt;first()?-&gt;name</code> directly in Blade risks a <code>LazyLoadingViolationException</code>. Use <code>getRoleNames()-&gt;first()</code> instead so Spatie checks its in-memory cache first.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/index.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;span class=&quot;text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20&quot;&gt;
+    {{ auth()-&gt;user()-&gt;getRoleNames()-&gt;first() ?? &#x27;User&#x27; }}
+&lt;/span&gt;</code></pre></div>
+        </section>
+
+        <section id="blade-props">
+            <h2>2. Blade Component Props: Fixing Literal <code>route()</code> URLs</h2>
+            <p>Always prefix dynamic PHP expressions on Blade components (<code>&lt;x-...&gt;</code>) with a colon (<code>:href</code>) so Blade evaluates PHP instead of rendering a literal string URL.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/components/app/sidebar.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;x-app.nav-link
+    :href=&quot;route(&#x27;dashboard.users.index&#x27;)&quot;
+    :active=&quot;request()-&gt;routeIs(&#x27;dashboard.users.*&#x27;)&quot;
+&gt;
+    &lt;span&gt;{{ __(&#x27;Users &amp; Roles&#x27;) }}&lt;/span&gt;
+&lt;/x-app.nav-link&gt;</code></pre></div>
+        </section>
+
+        <section id="query-invariance">
+            <h2>3. Query Count Invariance (N+1 Prevention)</h2>
+            <p>Eager-loading <code>-&gt;with(['roles:id,name'])</code> guarantees constant <em>O(1)</em> SQL query execution (3 queries total: <code>COUNT(*)</code>, <code>SELECT users</code>, and batched <code>SELECT roles WHERE IN</code>) whether the page displays 1 user or 15 users.</p>
+        </section>
+
+        <section id="rbac">
+            <h2>4. What is RBAC?</h2>
+            <p><strong>Role-Based Access Control</strong> assigns permissions to Roles (<code>super-admin</code>, <code>staff</code>, <code>customer</code>) rather than individual users.</p>
+        </section>
+
+        <section id="noindex">
+            <h2>5. NoIndex &amp; Cache-Control Middleware</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Middleware/NoIndexAdminHeadersMiddleware.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class NoIndexAdminHeadersMiddleware
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        /** @var Response $response */
+        $response = $next($request);
+
+        $response-&gt;headers-&gt;set(&#x27;X-Robots-Tag&#x27;, &#x27;noindex, nofollow&#x27;);
+        $response-&gt;headers-&gt;set(&#x27;Cache-Control&#x27;, &#x27;private, no-store, no-cache, must-revalidate&#x27;);
+
+        return $response;
+    }
+}</code></pre></div>
+        </section>
+
+        <section id="rate-limits">
+            <h2>6. Config-Driven Named Rate Limiters</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>config/http-rate-limits.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+return [
+    &#x27;trusted_proxies&#x27;        =&gt; env(&#x27;TRUSTED_PROXIES&#x27;, &#x27;&#x27;),
+    &#x27;auth_per_minute&#x27;        =&gt; (int) env(&#x27;RATE_LIMIT_AUTH_PER_MINUTE&#x27;, 5),
+    &#x27;bulk_action_per_minute&#x27; =&gt; (int) env(&#x27;RATE_LIMIT_BULK_ACTION_PER_MINUTE&#x27;, 10),
+    &#x27;admin_write_per_minute&#x27; =&gt; (int) env(&#x27;RATE_LIMIT_ADMIN_WRITE_PER_MINUTE&#x27;, 60),
+    &#x27;public_read_per_minute&#x27; =&gt; (int) env(&#x27;RATE_LIMIT_PUBLIC_READ_PER_MINUTE&#x27;, 120),
+];</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Providers/AppServiceProvider.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">private function configureRateLimiting(): void
+{
+    RateLimiter::for(&#x27;auth&#x27;, function (Request $request): Limit {
+        $maxAttempts = (int) config(&#x27;http-rate-limits.auth_per_minute&#x27;, 5);
+        $email = strtolower(substr((string) $request-&gt;input(&#x27;email&#x27;, &#x27;&#x27;), 0, 190));
+
+        return Limit::perMinute($maxAttempts)-&gt;by($email . &#x27;|&#x27; . $request-&gt;ip());
+    });
+
+    RateLimiter::for(&#x27;bulk-actions&#x27;, function (Request $request): Limit {
+        $maxAttempts = (int) config(&#x27;http-rate-limits.bulk_action_per_minute&#x27;, 10);
+
+        return Limit::perMinute($maxAttempts)-&gt;by(
+            ($request-&gt;user()?-&gt;getAuthIdentifier() ?? &#x27;guest&#x27;) . &#x27;|&#x27; . $request-&gt;ip()
+        );
+    });
+
+    RateLimiter::for(&#x27;admin-write&#x27;, function (Request $request): Limit {
+        $maxAttempts = (int) config(&#x27;http-rate-limits.admin_write_per_minute&#x27;, 60);
+
+        return Limit::perMinute($maxAttempts)-&gt;by(
+            ($request-&gt;user()?-&gt;getAuthIdentifier() ?? &#x27;guest&#x27;) . &#x27;|&#x27; . $request-&gt;ip()
+        );
+    });
+
+    RateLimiter::for(&#x27;public-read&#x27;, function (Request $request): Limit {
+        $maxAttempts = (int) config(&#x27;http-rate-limits.public_read_per_minute&#x27;, 120);
+
+        return Limit::perMinute($maxAttempts)-&gt;by($request-&gt;ip());
+    });
+}</code></pre></div>
+        </section>
+
+        <section id="routes">
+            <h2>7. Separated CRUD Routes (<code>routes/web.php</code>)</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::prefix(&#x27;dashboard&#x27;)
+    -&gt;name(&#x27;dashboard.&#x27;)
+    -&gt;middleware([
+        &#x27;noindex&#x27;,
+        &#x27;auth&#x27;,
+        &#x27;role:&#x27; . RoleEnum::SUPER_ADMIN-&gt;value . &#x27;|&#x27; . RoleEnum::STAFF-&gt;value,
+    ])
+    -&gt;group(function (): void {
+        Route::get(&#x27;/&#x27;, DashboardController::class)-&gt;name(&#x27;index&#x27;);
+
+        Route::middleware(&#x27;role:&#x27; . RoleEnum::SUPER_ADMIN-&gt;value)
+            -&gt;prefix(&#x27;users&#x27;)
+            -&gt;name(&#x27;users.&#x27;)
+            -&gt;group(function (): void {
+                Route::post(&#x27;/bulk-delete&#x27;, [UserController::class, &#x27;bulkDestroy&#x27;])
+                    -&gt;middleware(&#x27;throttle:bulk-actions&#x27;)
+                    -&gt;name(&#x27;bulk-delete&#x27;);
+
+                Route::get(&#x27;/&#x27;, [UserController::class, &#x27;index&#x27;])-&gt;name(&#x27;index&#x27;);
+                Route::get(&#x27;/new&#x27;, [UserController::class, &#x27;create&#x27;])-&gt;name(&#x27;create&#x27;);
+                Route::post(&#x27;/&#x27;, [UserController::class, &#x27;store&#x27;])
+                    -&gt;middleware(&#x27;throttle:admin-write&#x27;)
+                    -&gt;name(&#x27;store&#x27;);
+                Route::get(&#x27;/{user}&#x27;, [UserController::class, &#x27;edit&#x27;])-&gt;whereNumber(&#x27;user&#x27;)-&gt;name(&#x27;edit&#x27;);
+                Route::put(&#x27;/{user}&#x27;, [UserController::class, &#x27;update&#x27;])
+                    -&gt;whereNumber(&#x27;user&#x27;)
+                    -&gt;middleware(&#x27;throttle:admin-write&#x27;)
+                    -&gt;name(&#x27;update&#x27;);
+                Route::delete(&#x27;/{user}&#x27;, [UserController::class, &#x27;destroy&#x27;])
+                    -&gt;whereNumber(&#x27;user&#x27;)
+                    -&gt;middleware(&#x27;throttle:admin-write&#x27;)
+                    -&gt;name(&#x27;destroy&#x27;);
+            });
+    });</code></pre></div>
+        </section>
+
+        <section id="policy-requests">
+            <h2>8. Policy &amp; Dedicated FormRequests</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Policies/UserPolicy.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Policies;
+
+use App\Enums\RoleEnum;
+use App\Models\User;
+
+class UserPolicy
+{
+    public function viewAny(User $user): bool { return $user-&gt;hasRole(RoleEnum::SUPER_ADMIN-&gt;value); }
+    public function create(User $user): bool { return $user-&gt;hasRole(RoleEnum::SUPER_ADMIN-&gt;value); }
+    public function update(User $user, User $target): bool { return $user-&gt;hasRole(RoleEnum::SUPER_ADMIN-&gt;value); }
+    public function bulkDelete(User $user): bool { return $user-&gt;hasRole(RoleEnum::SUPER_ADMIN-&gt;value); }
+
+    public function delete(User $user, User $target): bool
+    {
+        if ($user-&gt;id === $target-&gt;id) {
+            return false;
+        }
+        return $user-&gt;hasRole(RoleEnum::SUPER_ADMIN-&gt;value);
+    }
+}</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Requests/Dashboard/Users/BulkDeleteUsersRequest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Dashboard\Users;
+
+use App\Models\User;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class BulkDeleteUsersRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this-&gt;user()?-&gt;can(&#x27;bulkDelete&#x27;, User::class) ?? false;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (is_array($this-&gt;input(&#x27;ids&#x27;))) {
+            $this-&gt;merge([
+                &#x27;ids&#x27; =&gt; array_values(array_unique(array_map(&#x27;intval&#x27;, $this-&gt;input(&#x27;ids&#x27;)))),
+            ]);
+        }
+    }
+
+    public function rules(): array
+    {
+        return [
+            &#x27;ids&#x27;   =&gt; [&#x27;required&#x27;, &#x27;array&#x27;, &#x27;min:1&#x27;, &#x27;max:500&#x27;],
+            &#x27;ids.*&#x27; =&gt; [&#x27;required&#x27;, &#x27;integer&#x27;, Rule::notIn([$this-&gt;user()?-&gt;id]), Rule::exists(User::class, &#x27;id&#x27;)],
+        ];
+    }
+}</code></pre></div>
+        </section>
+
+        <section id="actions-jobs">
+            <h2>9. Transactional Actions &amp; Async Welcome Job</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Jobs/Users/SendWelcomeEmailJob.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Jobs\Users;
+
+use App\Models\User;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
+
+class SendWelcomeEmailJob implements ShouldQueue
+{
+    use Queueable;
+    public int $tries = 3;
+    public int $backoff = 30;
+
+    public function __construct(public readonly User $user) {}
+
+    public function handle(): void
+    {
+        Log::info(&#x27;Welcome notification dispatched asynchronously after DB commit.&#x27;, [
+            &#x27;user_id&#x27; =&gt; $this-&gt;user-&gt;id,
+            &#x27;email&#x27;   =&gt; $this-&gt;user-&gt;email,
+        ]);
+    }
+}</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/BulkDeleteUsersAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Users;
+
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\PermissionRegistrar;
+
+class BulkDeleteUsersAction
+{
+    /** @param array&lt;int, int&gt; $ids */
+    public function execute(array $ids, int $actorId): int
+    {
+        $safeIds = array_values(array_diff($ids, [$actorId]));
+        if ($safeIds === []) return 0;
+
+        return DB::transaction(function () use ($safeIds): int {
+            DB::table(config(&#x27;permission.table_names.model_has_roles&#x27;, &#x27;model_has_roles&#x27;))
+                -&gt;where(&#x27;model_type&#x27;, User::class)
+                -&gt;whereIn(&#x27;model_id&#x27;, $safeIds)
+                -&gt;delete();
+
+            $deletedCount = User::query()-&gt;whereIn(&#x27;id&#x27;, $safeIds)-&gt;delete();
+            app()[PermissionRegistrar::class]-&gt;forgetCachedPermissions();
+
+            return $deletedCount;
+        });
+    }
+}</code></pre></div>
+        </section>
+
+        <section id="controller">
+            <h2>10. Thin <code>UserController</code></h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Dashboard;
+
+use App\Actions\Users\BulkDeleteUsersAction;
+use App\Actions\Users\CreateUserAction;
+use App\Actions\Users\DeleteUserAction;
+use App\Actions\Users\UpdateUserAction;
+use App\Enums\RoleEnum;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Dashboard\Users\BulkDeleteUsersRequest;
+use App\Http\Requests\Dashboard\Users\StoreUserRequest;
+use App\Http\Requests\Dashboard\Users\UpdateUserRequest;
+use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class UserController extends Controller
+{
+    use AuthorizesRequests;
+
+    public function index(): View
+    {
+        $users = User::query()
+            -&gt;select([&#x27;id&#x27;, &#x27;name&#x27;, &#x27;email&#x27;, &#x27;created_at&#x27;])
+            -&gt;with([&#x27;roles:id,name&#x27;])
+            -&gt;latest(&#x27;id&#x27;)
+            -&gt;paginate(15);
+
+        return view(&#x27;dashboard.users.index&#x27;, [&#x27;users&#x27; =&gt; $users]);
+    }
+
+    public function create(): View { return view(&#x27;dashboard.users.create&#x27;, [&#x27;roles&#x27; =&gt; RoleEnum::cases()]); }
+
+    public function store(StoreUserRequest $request, CreateUserAction $createUser): RedirectResponse
+    {
+        $createUser-&gt;execute($request-&gt;validated());
+        return redirect()-&gt;route(&#x27;dashboard.users.index&#x27;)-&gt;with(&#x27;status&#x27;, __(&#x27;User created successfully.&#x27;));
+    }
+
+    public function edit(User $user): View
+    {
+        $this-&gt;authorize(&#x27;update&#x27;, $user);
+        $user-&gt;loadMissing(&#x27;roles:id,name&#x27;);
+        return view(&#x27;dashboard.users.edit&#x27;, [&#x27;user&#x27; =&gt; $user, &#x27;roles&#x27; =&gt; RoleEnum::cases()]);
+    }
+
+    public function update(UpdateUserRequest $request, User $user, UpdateUserAction $updateUser): RedirectResponse
+    {
+        $updateUser-&gt;execute($user, $request-&gt;validated());
+        return redirect()-&gt;route(&#x27;dashboard.users.index&#x27;)-&gt;with(&#x27;status&#x27;, __(&#x27;User updated successfully.&#x27;));
+    }
+
+    public function destroy(User $user, DeleteUserAction $deleteUser): RedirectResponse
+    {
+        $this-&gt;authorize(&#x27;delete&#x27;, $user);
+        $deleteUser-&gt;execute($user);
+        return redirect()-&gt;route(&#x27;dashboard.users.index&#x27;)-&gt;with(&#x27;status&#x27;, __(&#x27;User deleted successfully.&#x27;));
+    }
+
+    public function bulkDestroy(BulkDeleteUsersRequest $request, BulkDeleteUsersAction $bulkDeleteUsers): JsonResponse|RedirectResponse
+    {
+        $ids = $request-&gt;validated(&#x27;ids&#x27;);
+        $deleted = $bulkDeleteUsers-&gt;execute($ids, (int) $request-&gt;user()-&gt;id);
+        $message = __(&#x27;:count users deleted successfully.&#x27;, [&#x27;count&#x27; =&gt; $deleted]);
+
+        return $request-&gt;wantsJson()
+            ? response()-&gt;json([&#x27;deleted&#x27; =&gt; $deleted, &#x27;message&#x27; =&gt; $message])
+            : redirect()-&gt;route(&#x27;dashboard.users.index&#x27;)-&gt;with(&#x27;status&#x27;, $message);
+    }
+}</code></pre></div>
+        </section>
+
+        <section id="views">
+            <h2>11. Shared UI &amp; Dark-Mode Native Controls</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">css</span>resources/css/app.css</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-css">@layer components {
+    .admin-input {
+        @apply w-full min-h-[40px] px-3.5 py-2 bg-white text-gray-900 dark:bg-slate-950 dark:text-slate-100 border border-slate-300 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition;
+    }
+    .admin-select {
+        @apply w-full min-h-[40px] px-3.5 py-2 bg-white text-gray-900 dark:bg-slate-900 dark:text-slate-100 [color-scheme:light] dark:[color-scheme:dark] border border-slate-300 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition;
+    }
+    .admin-select-option { @apply bg-white text-gray-900 dark:bg-slate-900 dark:text-slate-100; }
+    .admin-checkbox {
+        @apply w-4 h-4 rounded border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 text-amber-500 checked:bg-amber-500 checked:border-amber-500 focus:ring-2 focus:ring-amber-500/40 cursor-pointer;
+    }
+}</code></pre></div>
+        </section>
+
+        <section id="app-js">
+            <h2>12. Full Interactive <code>resources/js/app.js</code></h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">javascript</span>resources/js/app.js</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-javascript">import &#x27;./bootstrap&#x27;;
+
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, () =&gt; {
+    document.querySelectorAll(&#x27;form&#x27;).forEach((form) =&gt; {
+        form.addEventListener(&#x27;submit&#x27;, () =&gt; {
+            const btn = form.querySelector(&#x27;[data-disable-on-submit]&#x27;);
+            if (btn) btn.disabled = true;
+        });
+    });
+
+    const showToast = (message, type = &#x27;success&#x27;, onRetry = null) =&gt; {
+        const toast = document.getElementById(&#x27;admin-toast&#x27;);
+        const toastText = document.getElementById(&#x27;admin-toast-text&#x27;);
+        if (!toast || !toastText) return;
+        toast.className = type === &#x27;error&#x27;
+            ? &#x27;flex mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-sm text-red-400 items-center justify-between gap-4&#x27;
+            : &#x27;flex mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-sm text-emerald-400 items-center justify-between gap-4&#x27;;
+        toastText.textContent = message;
+        toast.querySelector(&#x27;[data-toast-retry]&#x27;)?.remove();
+        if (typeof onRetry === &#x27;function&#x27;) {
+            const retryBtn = document.createElement(&#x27;button&#x27;);
+            retryBtn.type = &#x27;button&#x27;;
+            retryBtn.dataset.toastRetry = &#x27;1&#x27;;
+            retryBtn.textContent = &#x27;Retry&#x27;;
+            retryBtn.className = &#x27;min-h-[40px] px-3 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-semibold transition cursor-pointer&#x27;;
+            retryBtn.addEventListener(&#x27;click&#x27;, () =&gt; {
+                toast.classList.add(&#x27;hidden&#x27;);
+                toast.classList.remove(&#x27;flex&#x27;);
+                onRetry();
+            });
+            toast.appendChild(retryBtn);
+        }
+    };
+
+    const closeAllMenus = () =&gt; document.querySelectorAll(&#x27;[data-row-menu-dropdown]&#x27;).forEach((el) =&gt; el.classList.add(&#x27;hidden&#x27;));
+    document.querySelectorAll(&#x27;[data-row-menu-trigger]&#x27;).forEach((trigger) =&gt; {
+        trigger.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+            e.stopPropagation();
+            const menu = trigger.parentElement?.querySelector(&#x27;[data-row-menu-dropdown]&#x27;);
+            if (!menu) return;
+            const isHidden = menu.classList.contains(&#x27;hidden&#x27;);
+            closeAllMenus();
+            if (isHidden) {
+                const rect = trigger.getBoundingClientRect();
+                menu.classList.remove(&#x27;hidden&#x27;);
+                const menuHeight = menu.offsetHeight || 110;
+                const openUpward = window.innerHeight - rect.bottom &lt; menuHeight + 16;
+                menu.style.top = openUpward ? `${rect.top - menuHeight - 6}px` : `${rect.bottom + 6}px`;
+                menu.style.left = `${Math.max(8, rect.right - menu.offsetWidth)}px`;
+            }
+        });
+    });
+    document.addEventListener(&#x27;click&#x27;, closeAllMenus);
+    window.addEventListener(&#x27;scroll&#x27;, closeAllMenus, true);
+    window.addEventListener(&#x27;resize&#x27;, closeAllMenus);
+
+    const dialog = document.getElementById(&#x27;confirm-dialog&#x27;);
+    const dialogTitle = document.getElementById(&#x27;confirm-dialog-title&#x27;);
+    const dialogMessage = document.getElementById(&#x27;confirm-dialog-message&#x27;);
+    const dialogCancel = document.getElementById(&#x27;confirm-dialog-cancel&#x27;);
+    const dialogAccept = document.getElementById(&#x27;confirm-dialog-accept&#x27;);
+    let onConfirmCallback = null;
+
+    const openConfirmDialog = (title, message, onConfirm) =&gt; {
+        if (!dialog || !dialogTitle || !dialogMessage) return;
+        dialogTitle.textContent = title;
+        dialogMessage.textContent = message;
+        onConfirmCallback = onConfirm;
+        dialog.classList.remove(&#x27;hidden&#x27;);
+        dialog.classList.add(&#x27;flex&#x27;);
+    };
+    const closeConfirmDialog = () =&gt; {
+        if (!dialog) return;
+        dialog.classList.add(&#x27;hidden&#x27;);
+        dialog.classList.remove(&#x27;flex&#x27;);
+        onConfirmCallback = null;
+    };
+    dialogCancel?.addEventListener(&#x27;click&#x27;, closeConfirmDialog);
+    dialogAccept?.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const cb = onConfirmCallback;
+        closeConfirmDialog();
+        if (typeof cb === &#x27;function&#x27;) cb();
+    });
+    document.addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+        if (e.key === &#x27;Escape&#x27;) { closeAllMenus(); closeConfirmDialog(); }
+    });
+    document.querySelectorAll(&#x27;form[data-confirm-message]&#x27;).forEach((form) =&gt; {
+        form.addEventListener(&#x27;submit&#x27;, (e) =&gt; {
+            e.preventDefault();
+            openConfirmDialog(form.dataset.confirmTitle || &#x27;Confirm Action&#x27;, form.dataset.confirmMessage, () =&gt; form.submit());
+        });
+    });
+
+    const selectAll = document.getElementById(&#x27;select-all-rows&#x27;);
+    const bulkBar = document.getElementById(&#x27;bulk-action-bar&#x27;);
+    const bulkCount = document.getElementById(&#x27;bulk-selected-count&#x27;);
+    const bulkCancel = document.getElementById(&#x27;bulk-cancel-btn&#x27;);
+    const bulkDeleteBtn = document.getElementById(&#x27;bulk-delete-btn&#x27;);
+    const getRowCheckboxes = () =&gt; Array.from(document.querySelectorAll(&#x27;.row-checkbox&#x27;));
+    const syncBulkBar = () =&gt; {
+        const checkboxes = getRowCheckboxes();
+        const selected = checkboxes.filter((cb) =&gt; cb.checked);
+        if (selectAll) {
+            selectAll.checked = checkboxes.length &gt; 0 &amp;&amp; selected.length === checkboxes.length;
+            selectAll.indeterminate = selected.length &gt; 0 &amp;&amp; selected.length &lt; checkboxes.length;
+        }
+        if (!bulkBar || !bulkCount) return;
+        bulkCount.textContent = String(selected.length);
+        bulkBar.classList.toggle(&#x27;hidden&#x27;, selected.length === 0);
+        bulkBar.classList.toggle(&#x27;flex&#x27;, selected.length &gt; 0);
+    };
+    selectAll?.addEventListener(&#x27;change&#x27;, () =&gt; {
+        getRowCheckboxes().forEach((cb) =&gt; { cb.checked = selectAll.checked; });
+        syncBulkBar();
+    });
+    getRowCheckboxes().forEach((cb) =&gt; cb.addEventListener(&#x27;change&#x27;, syncBulkBar));
+    bulkCancel?.addEventListener(&#x27;click&#x27;, () =&gt; {
+        if (selectAll) { selectAll.checked = false; selectAll.indeterminate = false; }
+        getRowCheckboxes().forEach((cb) =&gt; { cb.checked = false; });
+        syncBulkBar();
+    });
+    bulkDeleteBtn?.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const ids = getRowCheckboxes().filter((cb) =&gt; cb.checked).map((cb) =&gt; Number(cb.value));
+        if (ids.length === 0) return;
+        const executeBulkDelete = async () =&gt; {
+            bulkDeleteBtn.disabled = true;
+            try {
+                const csrfToken = document.querySelector(&#x27;meta[name=&quot;csrf-token&quot;]&#x27;)?.content || &#x27;&#x27;;
+                const response = await fetch(bulkDeleteBtn.dataset.bulkUrl, {
+                    method: &#x27;POST&#x27;,
+                    headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27;, &#x27;Accept&#x27;: &#x27;application/json&#x27;, &#x27;X-CSRF-TOKEN&#x27;: csrfToken },
+                    body: JSON.stringify({ ids }),
+                });
+                const data = await response.json().catch(() =&gt; ({}));
+                if (response.ok) {
+                    ids.forEach((id) =&gt; document.querySelector(`[data-row-id=&quot;${id}&quot;]`)?.remove());
+                    syncBulkBar();
+                    showToast(data.message || &#x27;Selected records deleted.&#x27;, &#x27;success&#x27;);
+                } else {
+                    showToast(data.message || &#x27;Bulk delete failed. Please try again.&#x27;, &#x27;error&#x27;, executeBulkDelete);
+                }
+            } catch {
+                showToast(&#x27;Network error while processing bulk delete.&#x27;, &#x27;error&#x27;, executeBulkDelete);
+            } finally {
+                bulkDeleteBtn.disabled = false;
+            }
+        };
+        openConfirmDialog(&#x27;Delete Selected Users&#x27;, `Are you sure you want to permanently delete ${ids.length} selected user(s)?`, executeBulkDelete);
+    });
+});</code></pre></div>
+        </section>
+
+        <section id="migrations">
+            <h2>13. Users Table Indexes Migration</h2>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>database/migrations/2026_11_17_000001_add_indexes_to_users_table.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table(&#x27;users&#x27;, function (Blueprint $table): void {
+            $table-&gt;index(&#x27;name&#x27;);
+            $table-&gt;index(&#x27;created_at&#x27;);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table(&#x27;users&#x27;, function (Blueprint $table): void {
+            $table-&gt;dropIndex([&#x27;name&#x27;]);
+            $table-&gt;dropIndex([&#x27;created_at&#x27;]);
+        });
+    }
+};</code></pre></div>
+        </section>
+
+        <section id="testing">
+            <h2>14. Feature Tests &amp; Query Log Debugging</h2>
+            <p>Cold-cache Spatie bootstrap queries caused Pass 1 to run 4 queries and Pass 2 to run 3 queries. Warming the route once inside <code>setUp()</code> stabilizes both passes at exactly 3 queries.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/Dashboard/Users/UserListingQueryCountTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">// Warm Spatie roles &amp; permissions cache via one request in setUp()
+app()[PermissionRegistrar::class]-&gt;forgetCachedPermissions();
+$this-&gt;actingAs($this-&gt;superAdmin)-&gt;get(route(&#x27;dashboard.users.index&#x27;))-&gt;assertOk();
+
+// Assert both 1-user and 15-user passes execute exactly 3 queries
+$this-&gt;assertSame(3, $queriesWithOneUser);
+$this-&gt;assertSame($queriesWithOneUser, $queriesWithFifteenUsers);</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>Debug SQL Queries</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">dump(array_column(DB::getQueryLog(), &#x27;query&#x27;));</code></pre></div>
+        </section>
+    </main>
+
+    <script src="assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>
