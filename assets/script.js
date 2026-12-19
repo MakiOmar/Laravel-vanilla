@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const links = Array.from(document.querySelectorAll('.nav-link'))
+        .filter((l) => (l.getAttribute('href') || '').startsWith('#'));
     const sections = links.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
 
     const onScroll = () => {

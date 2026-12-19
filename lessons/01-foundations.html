@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 01: Foundations and guardrails | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link active" href="01-foundations.html" aria-current="page">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 01</span>
+            <h1>Foundations and guardrails</h1>
+            <p>By the end of this lesson you will have a Laravel project running on your own machine, strict mode switched on, every PHP file declaring strict types, and a test that fails when someone breaks either rule. Nothing you build in the next eleven lessons is graded against anything else.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/php-and-laravel.html">PHP and Laravel</a>: the language your code is written in, and the framework that runs it</li>
+                <li><a href="../concepts/composer-and-artisan.html">Composer and Artisan</a>: the tool that installs PHP packages, and the command tool inside a Laravel project</li>
+                <li><a href="../concepts/project-structure.html">Project structure</a>: the folders Laravel creates, and the one job each of them has</li>
+                <li><a href="../concepts/strict-types.html">strict_types</a>: the per-file switch that makes PHP refuse a value of the wrong type</li>
+                <li><a href="../concepts/strict-mode.html">Strict mode</a>: the setting that turns three silent Eloquent mistakes into exceptions</li>
+                <li><a href="../concepts/service-provider.html">Service provider</a>: a class Laravel runs at startup to register bindings and start application-wide behaviour</li>
+                <li><a href="../concepts/environment-and-config.html">Environment and config</a>: where machine-specific values live, and the only safe way to read them</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Nothing. This is the first lesson, and it assumes no <a href="../concepts/php-and-laravel.html">Laravel</a> at all. You do need three programs installed on your machine before step 1: PHP 8.3 or newer, <a href="https://getcomposer.org">Composer</a> and Git. Step 1 checks them and tells you what to install if one is missing.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Two of the rules in this lesson are guardrails: strict types and strict mode. A guardrail is worth nothing if it is installed after the code that would have hit it. Lesson 03 makes a promise that the users list runs a fixed number of database queries no matter how many rows it shows. That promise is only testable if a lazy load is an error rather than a quiet extra query, and lazy loading only becomes an error when strict mode was on before the query was written.</p>
+<p>The third rule is the rule file itself. It goes into the repository before any application code, so the commit history shows that the rules came first and the code was written to fit them.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Seven steps, in order. Do not install a package in this lesson, not a debug bar, not a roles package. Nothing arrives until a lesson asks for it.</p>
+            <h3>1. Check the three programs you need</h3>
+<p>PHP runs your code, <a href="../concepts/composer-and-artisan.html">Composer</a> installs PHP packages, Git records what you changed. Run all three checks now, because a missing one shows up later as a confusing error.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php -v
+composer -V
+git --version</code></pre></div>
+            <h3>2. Create the project</h3>
+<p>The Laravel installer creates a project with everything wired together. If the installer is not installed, the Composer line underneath does the same job.</p>
+<p>When it asks, choose no starter kit and Blade with no JavaScript framework. This course builds its own views and its own JavaScript, so a starter kit would hide the parts you are here to learn.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">laravel new users-crud
+
+# If the laravel command is missing:
+composer create-project laravel/laravel users-crud
+
+cd users-crud
+php artisan serve</code></pre></div>
+            <h3>3. Look at the folders you just created</h3>
+<p>Open the project in your editor and look at the top level before you change anything. Laravel decided where everything goes, and this lesson's first job is to know which folder answers which question. Each folder is described on the <a href="../concepts/project-structure.html">project structure</a> page.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">ls -1
+# app  bootstrap  config  database  public  resources  routes  storage  tests  vendor</code></pre></div>
+            <h3>4. Declare strict types in every file you write</h3>
+<p>Every PHP file under <code>app/</code> starts with <code>declare(strict_types=1);</code> directly after <code>&lt;?php</code>. It must come before the namespace, or PHP refuses the file. <a href="../concepts/strict-types.html">Strict types</a> is the switch that makes PHP throw on a wrong type instead of converting it quietly.</p>
+<p>Start with the one model the project already has, and carry the declaration into every class you add from now on.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Models/User.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class User extends Model
+{
+    //
+}</code></pre></div>
+            <h3>5. Switch strict mode on</h3>
+<p>Strict types guards function calls. <a href="../concepts/strict-mode.html">Strict mode</a> guards the database layer: it turns three silent Eloquent mistakes into exceptions. Both live in the <a href="../concepts/service-provider.html">service provider</a>, which is the one class Laravel runs at startup for every request.</p>
+<p>Put it in <code>boot()</code>, and make it conditional on not being production. A production request should log a slow query, not throw an exception at a visitor.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Providers/AppServiceProvider.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        Model::shouldBeStrict(! $this-&gt;app-&gt;isProduction());
+    }
+}</code></pre></div>
+            <h3>6. Put the house rules in the repository first</h3>
+<p>The rules file is the grading sheet for every lesson after this one. Copy it from this repository's <code>rules/</code> folder to the project root and commit it on its own, before any application code. That commit is the decision, and it stays in the history.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">cp /path/to/Laravel-vanilla/rules/AGENTS.md ./AGENTS.md
+git add AGENTS.md
+git commit -m "Add AGENTS.md: house rules for any coding agent"
+git log --oneline</code></pre></div>
+            <h3>7. Keep secrets in .env and read settings through config()</h3>
+<p><code>.env</code> holds values that differ per machine and secrets that must never be committed. <code>.env.example</code> is committed and lists every key. Configuration files read <code>env()</code>; application code reads <code>config()</code>. The difference matters because <a href="../concepts/environment-and-config.html">after <code>config:cache</code>, <code>env()</code> returns null</a> everywhere outside the config files.</p>
+<p>Add one setting this way now, so the pattern is in place before lesson 08 needs it.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>config/http-rate-limits.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+return [
+    'auth_per_minute' =&gt; (int) env('RATE_LIMIT_AUTH_PER_MINUTE', 5),
+];</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash"># Add the same key to .env and .env.example
+RATE_LIMIT_AUTH_PER_MINUTE=5
+
+# Application code reads it like this, never with env():
+config('http-rate-limits.auth_per_minute', 5)</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. Run all of them and paste the output when you send the lesson back. A check that was not run is not a pass.</p>
+            <h3>1. The application boots</h3>
+<p>This prints the versions and drivers Laravel is actually using.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan about</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A table with the Laravel version, the PHP version, the environment (<code>local</code>) and the cache, session and database drivers. No exception.</p>
+            </div>
+            <h3>2. Configuration survives caching</h3>
+<p>This is the check that catches <code>env()</code> misuse. Caching the configuration stops Laravel from loading <code>.env</code>, so any <code>env()</code> call left in application code starts returning null at this moment and nowhere earlier.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan config:cache
+php artisan about
+php artisan config:clear
+
+# Must print nothing:
+grep -rn "env(" app/</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>about</code> shows the same values before and after caching, and the <code>grep</code> finds no line in <code>app/</code>.</p>
+            </div>
+            <h3>3. Strict mode is actually on</h3>
+<p>A test, not a look at the provider. If someone deletes the line later, this fails.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/StrictModeTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use Illuminate\Database\Eloquent\Model;
+use Tests\TestCase;
+
+class StrictModeTest extends TestCase
+{
+    public function test_strict_mode_is_on_outside_production(): void
+    {
+        $this-&gt;assertTrue(Model::preventsLazyLoading());
+        $this-&gt;assertTrue(Model::preventsSilentlyDiscardingAttributes());
+        $this-&gt;assertTrue(Model::preventsAccessingMissingAttributes());
+    }
+}</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>php artisan test --filter=StrictModeTest</code> shows one passing test.</p>
+            </div>
+            <h3>4. Every file declares strict types</h3>
+<p>This test fails on the first file that does not declare strict types and prints its path. A boolean would tell you something is wrong; the path tells you where.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/StrictTypesTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use SplFileInfo;
+use Tests\TestCase;
+
+class StrictTypesTest extends TestCase
+{
+    public function test_every_app_file_declares_strict_types(): void
+    {
+        $files = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator(app_path(), RecursiveDirectoryIterator::SKIP_DOTS)
+        );
+
+        foreach ($files as $file) {
+            /** @var SplFileInfo $file */
+            if ($file-&gt;getExtension() !== 'php') {
+                continue;
+            }
+
+            $this-&gt;assertStringContainsString(
+                'declare(strict_types=1);',
+                (string) file_get_contents($file-&gt;getPathname()),
+                'Missing strict types declaration in: ' . $file-&gt;getPathname()
+            );
+        }
+    }
+}</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>One passing test. If it fails, the message names the file, for example <code>Missing strict types declaration in: /app/Http/Controllers/Controller.php</code>.</p>
+            </div>
+            <h3>5. The rules came before the code</h3>
+<p>The history has to show it, not your memory of it.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">git log --oneline</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The <code>AGENTS.md</code> commit is the oldest commit in the list, below the project skeleton.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>Strict mode is in <code>AppServiceProvider::boot()</code>, not in a controller, a test or a base model.</li>
+                <li>It is conditional on the environment, so production does not throw at a visitor.</li>
+                <li>The strict types test prints the offending path, not just a boolean.</li>
+                <li><code>.env.example</code> lists every key the code reads, including the rate limit key you added.</li>
+                <li>Nothing was installed that a later lesson has not asked for.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 02 is schema and indexes: the users table with the columns and indexes the list page will need, written as a migration you can roll back.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

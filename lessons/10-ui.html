@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 10: The UI | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link active" href="10-ui.html" aria-current="page">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 10</span>
+            <h1>The UI</h1>
+            <p>By the end of this lesson the dashboard is a set of pages rather than JSON: one layout that every page shares, three components that keep the markup in one place, a list with pagination, and forms that show their own validation errors.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/blade.html">Blade</a>: Laravel's template engine, a PHP file with a short syntax</li>
+                <li><a href="../concepts/blade-components.html">Blade components</a>: a named template you render as a tag</li>
+                <li><a href="../concepts/component-props.html">Component props</a>: the values passed into a component as attributes</li>
+                <li><a href="../concepts/layouts.html">Layouts</a>: the shared shell that every page fills</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 09, because the list page returns what the cached and authorized read produces. You will use the <a href="../concepts/validation-rules.html">validation rules</a> from lesson 05 and the <a href="../concepts/http-verbs.html">HTTP verbs</a> from lesson 04.</p>
+<p>You also saw one Blade file in lesson 06: the login page. This lesson is where the syntax is taught rather than recognised.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>The UI comes after the rules because the page is the last thing that should hold any of them. A view that queries, decides permissions or validates is a view that cannot be tested, and every rule in it is a rule the next page will copy.</p>
+<p>It also comes after caching and headers, so the pages inherit the <code>no-store</code> and <code>noindex</code> headers from the group instead of needing their own.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Seven steps. One layout, three components, three views, then the controller returns them.</p>
+            <h3>1. Learn the four pieces of Blade syntax you will use</h3>
+<p><a href="../concepts/blade.html">Blade</a> is the template engine: a PHP file with a short syntax for the four things a template does. <code>{{ $value }}</code> prints a value and escapes it. <code>@if</code>, <code>@foreach</code> and <code>@forelse</code> branch and loop. <code>@csrf</code> and <code>@method()</code> make a form able to post a token and a verb. <code>@error('field')</code> prints a validation message.</p>
+<p>Escaping is the important one. <code>{{ }}</code> turns <code>&lt;</code> into <code>&amp;lt;</code>, so a user who types a script tag into their name cannot run it on someone else's screen. <code>{!! !!}</code> is the unescaped version, and it should appear in your code as rarely as possible.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/index.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">@forelse ($users as $user)
+    &lt;tr&gt;
+        &lt;td&gt;{{ $user-&gt;name }}&lt;/td&gt;
+    &lt;/tr&gt;
+@empty
+    &lt;tr&gt;&lt;td&gt;No users yet.&lt;/td&gt;&lt;/tr&gt;
+@endforelse
+
+{{ $users-&gt;links() }}</code></pre></div>
+            <h3>2. Build the layout every page shares</h3>
+<p>A <a href="../concepts/layouts.html">layout</a> is the shell: the document, the header, the sign-out form, and a slot where each page's content goes.</p>
+<p>In Laravel, a layout is a component with a <code>{{ $slot }}</code> in it. Pages open with <code>&lt;x-layouts.app&gt;</code> and close with <code>&lt;/x-layouts.app&gt;</code>, and everything between becomes the slot.</p>
+<p><code>@vite</code> loads the CSS and JavaScript that Vite built. Run the build once before you open the page, or the styles are missing.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">npm install
+npm run build</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/components/layouts/app.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">@props(['title' =&gt; null])
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="{{ str_replace('_', '-', app()-&gt;getLocale()) }}"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;meta name="csrf-token" content="{{ csrf_token() }}"&gt;
+    &lt;title&gt;{{ $title ?? config('app.name') }}&lt;/title&gt;
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+&lt;/head&gt;
+&lt;body class="min-h-screen bg-slate-950 text-slate-100"&gt;
+    &lt;header class="border-b border-slate-800"&gt;
+        &lt;div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"&gt;
+            &lt;a href="{{ route('dashboard.users.index') }}" class="font-semibold"&gt;
+                {{ config('app.name') }}
+            &lt;/a&gt;
+
+            &lt;form method="POST" action="{{ route('logout') }}"&gt;
+                @csrf
+                &lt;button type="submit" class="text-sm text-slate-400 hover:text-slate-200"&gt;
+                    Sign out
+                &lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main class="mx-auto max-w-5xl px-6 py-10"&gt;
+        {{ $slot }}
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+            <h3>3. Make the three components</h3>
+<p>A <a href="../concepts/blade-components.html">Blade component</a> is a template with a name. <code>&lt;x-app.card&gt;</code> renders <code>resources/views/components/app/card.blade.php</code>. The <code>x-</code> prefix and the dots in the name are the folder path.</p>
+<p>The card takes a <code>title</code> and wraps its slot. The field renders a label, an input, the old value and the error for one field, so no form repeats that markup. The nav link is the smallest one, and it is the one that demonstrates the prop bug in the next step.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/components/app/card.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">@props(['title' =&gt; null])
+
+&lt;section {{ $attributes-&gt;class(['rounded-xl border border-slate-800 bg-slate-900 p-6']) }}&gt;
+    @if ($title)
+        &lt;h2 class="mb-4 text-lg font-semibold"&gt;{{ $title }}&lt;/h2&gt;
+    @endif
+
+    {{ $slot }}
+&lt;/section&gt;</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/components/app/field.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">@props(['name', 'label', 'type' =&gt; 'text', 'value' =&gt; null, 'required' =&gt; false])
+
+&lt;div class="mb-4"&gt;
+    &lt;label for="{{ $name }}" class="mb-1 block text-sm text-slate-300"&gt;{{ $label }}&lt;/label&gt;
+
+    &lt;input
+        id="{{ $name }}"
+        name="{{ $name }}"
+        type="{{ $type }}"
+        value="{{ old($name, $value) }}"
+        @if ($required) required @endif
+        class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
+    &gt;
+
+    @error($name)
+        &lt;p class="mt-1 text-xs text-red-400"&gt;{{ $message }}&lt;/p&gt;
+    @enderror
+&lt;/div&gt;</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/components/app/nav-link.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">@props(['href', 'active' =&gt; false])
+
+&lt;a
+    href="{{ $href }}"
+    @class([
+        'text-sm',
+        'text-amber-400' =&gt; $active,
+        'text-slate-400 hover:text-slate-200' =&gt; ! $active,
+    ])
+&gt;
+    {{ $slot }}
+&lt;/a&gt;</code></pre></div>
+            <h3>4. Use the colon for a prop that is an expression</h3>
+<p><a href="../concepts/component-props.html">Component props</a> are passed as attributes. Without a colon the value is the literal text, so <code>href="route('dashboard.users.create')"</code> produces a link whose target is the characters <code>route('dashboard.users.create')</code>.</p>
+<p>With a colon, <code>:href="route(...)"</code>, Blade evaluates the PHP and passes the result. The rule is simple: a value that comes from PHP gets a colon, a plain string does not.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/index.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">{{-- Wrong: the href is the literal text --}}
+&lt;x-app.nav-link href="route('dashboard.users.create')"&gt;New user&lt;/x-app.nav-link&gt;
+
+{{-- Right: the href is the URL --}}
+&lt;x-app.nav-link :href="route('dashboard.users.create')"&gt;New user&lt;/x-app.nav-link&gt;
+
+{{-- Right: a plain string needs no colon --}}
+&lt;x-app.field name="email" label="Email" type="email" required /&gt;</code></pre></div>
+            <h3>5. Write the list view</h3>
+<p>The view reads the paginator and prints rows. It has no query, no permission check and no condition about who may see what, because the controller already answered those.</p>
+<p>The inviter is printed with <code>?-></code> because the relation is nullable, and the date is formatted here rather than in the controller, because formatting is a presentation decision.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/index.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;x-layouts.app title="Users"&gt;
+    &lt;div class="mb-6 flex items-center justify-between"&gt;
+        &lt;h1 class="text-2xl font-bold"&gt;Users&lt;/h1&gt;
+        &lt;x-app.nav-link :href="route('dashboard.users.create')"&gt;New user&lt;/x-app.nav-link&gt;
+    &lt;/div&gt;
+
+    @if (session('status'))
+        &lt;p class="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"&gt;
+            {{ session('status') }}
+        &lt;/p&gt;
+    @endif
+
+    &lt;x-app.card&gt;
+        &lt;table class="w-full text-sm"&gt;
+            &lt;thead&gt;
+                &lt;tr class="text-left text-slate-400"&gt;
+                    &lt;th class="pb-3"&gt;Name&lt;/th&gt;
+                    &lt;th class="pb-3"&gt;Email&lt;/th&gt;
+                    &lt;th class="pb-3"&gt;Invited by&lt;/th&gt;
+                    &lt;th class="pb-3"&gt;Created&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($users as $user)
+                    &lt;tr class="border-t border-slate-800"&gt;
+                        &lt;td class="py-3"&gt;{{ $user-&gt;name }}&lt;/td&gt;
+                        &lt;td class="py-3"&gt;{{ $user-&gt;email }}&lt;/td&gt;
+                        &lt;td class="py-3"&gt;{{ $user-&gt;inviter?-&gt;name ?? 'none' }}&lt;/td&gt;
+                        &lt;td class="py-3"&gt;{{ $user-&gt;created_at-&gt;format('Y-m-d') }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="4" class="py-6 text-center text-slate-500"&gt;No users yet.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/x-app.card&gt;
+
+    &lt;div class="mt-6"&gt;
+        {{ $users-&gt;links() }}
+    &lt;/div&gt;
+&lt;/x-layouts.app&gt;</code></pre></div>
+            <h3>6. Write the two forms</h3>
+<p>The create and edit forms share the field component. The difference is the method and the action, which is why the edit form needs <code>@method('PUT')</code>: a browser can only post, so Laravel reads the hidden field and treats the request as a PUT.</p>
+<p>The password field is required on create and optional on edit, and the label says so.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/create.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;x-layouts.app title="New user"&gt;
+    &lt;h1 class="mb-6 text-2xl font-bold"&gt;New user&lt;/h1&gt;
+
+    &lt;x-app.card&gt;
+        &lt;form method="POST" action="{{ route('dashboard.users.store') }}"&gt;
+            @csrf
+
+            &lt;x-app.field name="name" label="Name" required /&gt;
+            &lt;x-app.field name="email" label="Email" type="email" required /&gt;
+            &lt;x-app.field name="password" label="Password" type="password" required /&gt;
+            &lt;x-app.field name="password_confirmation" label="Confirm password" type="password" required /&gt;
+
+            &lt;button type="submit" class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950"&gt;
+                Create user
+            &lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/x-app.card&gt;
+&lt;/x-layouts.app&gt;</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/edit.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;x-layouts.app :title="'Edit ' . $user-&gt;name"&gt;
+    &lt;h1 class="mb-6 text-2xl font-bold"&gt;Edit {{ $user-&gt;name }}&lt;/h1&gt;
+
+    &lt;x-app.card&gt;
+        &lt;form method="POST" action="{{ route('dashboard.users.update', $user) }}"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;x-app.field name="name" label="Name" :value="$user-&gt;name" required /&gt;
+            &lt;x-app.field name="email" label="Email" type="email" :value="$user-&gt;email" required /&gt;
+            &lt;x-app.field name="password" label="New password (leave empty to keep the current one)" type="password" /&gt;
+            &lt;x-app.field name="password_confirmation" label="Confirm new password" type="password" /&gt;
+
+            &lt;button type="submit" class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950"&gt;
+                Save changes
+            &lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/x-app.card&gt;
+&lt;/x-layouts.app&gt;</code></pre></div>
+            <h3>7. Return the views from the controller</h3>
+<p>Three methods change their return type and nothing else. The query, the authorization and the redirects stay exactly where they were.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    public function index(): View
+    {
+        $this-&gt;authorize('viewAny', User::class);
+
+        $users = User::query()
+            -&gt;select(['id', 'name', 'email', 'invited_by_id', 'created_at'])
+            -&gt;with('inviter:id,name')
+            -&gt;latest('id')
+            -&gt;paginate(15);
+
+        return view('dashboard.users.index', ['users' =&gt; $users]);
+    }
+
+    public function create(): View
+    {
+        $this-&gt;authorize('create', User::class);
+
+        return view('dashboard.users.create');
+    }
+
+    public function edit(User $user): View
+    {
+        $this-&gt;authorize('update', $user);
+
+        return view('dashboard.users.edit', ['user' =&gt; $user]);
+    }</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Six checks. Four of them need a browser, because a view is not proved by a status code.</p>
+            <h3>1. The list page renders inside the layout</h3>
+<p>Sign in and open the list. Look at the page, then at its source.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The header with the sign-out button, the table with rows, the pagination links, and no unstyled page (which would mean <code>@vite</code> found no build).</p>
+            </div>
+            <h3>2. The rows are paginated</h3>
+<p>With more than fifteen users, the page shows fifteen and the links work.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/dashboard/users?page=2" | grep -c "&lt;tr"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Sixteen <code>&lt;tr&gt;</code> elements: fifteen rows and the header row.</p>
+            </div>
+            <h3>3. The colon prop renders a URL, not text</h3>
+<p>Read the rendered attribute.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/dashboard/users" | grep -o 'href="[^"]*create[^"]*"'</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>href="http://127.0.0.1:8000/dashboard/users/create"</code>. If it shows <code>href="route('dashboard.users.create')"</code>, the colon is missing.</p>
+            </div>
+            <h3>4. The form round-trips with a flash message</h3>
+<p>Create a user in the browser. You land back on the list with a green message.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The new row at the top of the list and the message "User created."</p>
+            </div>
+            <h3>5. Validation errors appear at the field</h3>
+<p>Submit the form empty. Every field shows its own message, and the typed values stay.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Three red messages, one per required field, and the email you typed still in its input.</p>
+            </div>
+            <h3>6. The edit form keeps the current values and posts a PUT</h3>
+<p>Open an edit page and inspect the form.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/dashboard/users/1/edit" | grep -o 'name="_method" value="[A-Z]*"'</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>name="_method" value="PUT"</code>.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>No query and no permission check inside a view.</li>
+                <li>Every page opens with the layout component.</li>
+                <li>A prop that evaluates PHP has a colon.</li>
+                <li><code>{{ }}</code> everywhere; <code>{!! !!}</code> nowhere without a reason.</li>
+                <li>Forms carry <code>@csrf</code>, and the edit form carries <code>@method('PUT')</code>.</li>
+                <li>The same field markup does not appear twice.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 11 adds the JavaScript: select-all, a confirm dialog and a bulk delete that does not reload the page, all of it optional.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 07: The write path | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link active" href="07-write-path.html" aria-current="page">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 07</span>
+            <h1>The write path</h1>
+            <p>By the end of this lesson every write goes through one class per use case, the two writes that must happen together are wrapped in a transaction, and the welcome notification leaves the request in a queued job that runs after the row is committed.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/actions.html">Actions</a>: one class per use case, with an execute() that does the whole job</li>
+                <li><a href="../concepts/database-transactions.html">Database transactions</a>: a group of writes that all succeed or all disappear</li>
+                <li><a href="../concepts/queues.html">Queues</a>: a list of work to be done outside the request</li>
+                <li><a href="../concepts/jobs.html">Jobs</a>: the class that holds one unit of queued work</li>
+                <li><a href="../concepts/events-and-listeners.html">Events and listeners</a>: a fact that happened, and the code that reacts to it</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 06, because every write is authorized before it runs and the tests sign a user in. You will use the <a href="../concepts/form-requests.html">validated payload</a> from lesson 05 and the <a href="../concepts/policies.html">policy</a> from lesson 06.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>A write is the only part of the application that can lose data. A read that is slow can be fixed later; a write that half succeeds leaves a user with a role row pointing at a record that no longer exists, and no error anywhere.</p>
+<p>The write also needs to leave the request. Sending a welcome email inside the request makes the person wait for the mail server, and a slow mail server turns a working button into a timeout.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Eight steps. Each write becomes a class with an <code>execute()</code>, and the controller keeps only the call.</p>
+            <h3>1. Move the write out of the controller</h3>
+<p>An <a href="../concepts/actions.html">action</a> is a class for one use case: create a user, update a user, delete a user. It takes the data it needs, does the work, and returns the result.</p>
+<p>The controller keeps the request, the authorization and the redirect. Everything that must happen for the write to be correct moves into the action, where a test can call it without an HTTP request.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:class Actions/Users/CreateUserAction
+php artisan make:class Actions/Users/UpdateUserAction
+php artisan make:class Actions/Users/DeleteUserAction
+php artisan make:class Actions/Users/BulkDeleteUsersAction</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/CreateUserAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Users;
+
+use App\Jobs\Users\SendWelcomeEmailJob;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+
+final class CreateUserAction
+{
+    /** @param array&lt;string, mixed&gt; $data */
+    public function execute(array $data): User
+    {
+        return DB::transaction(function () use ($data): User {
+            $user = User::create($data);
+
+            SendWelcomeEmailJob::dispatch($user)-&gt;afterCommit();
+
+            return $user;
+        });
+    }
+}</code></pre></div>
+            <h3>2. Make the two writes atomic</h3>
+<p>A <a href="../concepts/database-transactions.html">database transaction</a> groups statements so that either all of them are saved or none of them are. If anything throws inside the closure, everything written in it is undone.</p>
+<p>Bulk delete is the case that needs it. Role rows and users live in different tables, and deleting the users first would leave role rows pointing at ids that no longer exist.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/BulkDeleteUsersAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Users;
+
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\PermissionRegistrar;
+
+final class BulkDeleteUsersAction
+{
+    /** @param list&lt;int&gt; $ids */
+    public function execute(array $ids, int $actorId): int
+    {
+        $safeIds = array_values(array_diff($ids, [$actorId]));
+
+        if ($safeIds === []) {
+            return 0;
+        }
+
+        return DB::transaction(function () use ($safeIds): int {
+            DB::table(config('permission.table_names.model_has_roles', 'model_has_roles'))
+                -&gt;where('model_type', User::class)
+                -&gt;whereIn('model_id', $safeIds)
+                -&gt;delete();
+
+            $deleted = User::query()-&gt;whereIn('id', $safeIds)-&gt;delete();
+
+            app(PermissionRegistrar::class)-&gt;forgetCachedPermissions();
+
+            return $deleted;
+        });
+    }
+}</code></pre></div>
+            <h3>3. Delete one user, and update one</h3>
+<p>The single delete removes the roles first, for the same reason, and the update drops an empty password before it writes. An empty password field means "keep the current one", and writing an empty hash would lock the user out.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/DeleteUserAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Users;
+
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+
+final class DeleteUserAction
+{
+    public function execute(User $user): void
+    {
+        DB::transaction(function () use ($user): void {
+            $user-&gt;syncRoles([]);
+            $user-&gt;delete();
+        });
+    }
+}</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/UpdateUserAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Users;
+
+use App\Models\User;
+
+final class UpdateUserAction
+{
+    /** @param array&lt;string, mixed&gt; $data */
+    public function execute(User $user, array $data): User
+    {
+        if (($data['password'] ?? null) === null) {
+            unset($data['password']);
+        }
+
+        $user-&gt;update($data);
+
+        return $user;
+    }
+}</code></pre></div>
+            <h3>4. Hand the work to the action</h3>
+<p>Laravel builds the action for you when it appears in a controller method signature, so there is nothing to register. The method reads as: authorize, call, redirect.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    public function store(StoreUserRequest $request, CreateUserAction $createUser): RedirectResponse
+    {
+        $createUser-&gt;execute($request-&gt;validated());
+
+        return redirect()
+            -&gt;route('dashboard.users.index')
+            -&gt;with('status', __('User created.'));
+    }
+
+    public function update(UpdateUserRequest $request, User $user, UpdateUserAction $updateUser): RedirectResponse
+    {
+        $updateUser-&gt;execute($user, $request-&gt;validated());
+
+        return redirect()
+            -&gt;route('dashboard.users.index')
+            -&gt;with('status', __('User updated.'));
+    }
+
+    public function destroy(User $user, DeleteUserAction $deleteUser): RedirectResponse
+    {
+        $this-&gt;authorize('delete', $user);
+
+        $deleteUser-&gt;execute($user);
+
+        return redirect()
+            -&gt;route('dashboard.users.index')
+            -&gt;with('status', __('User deleted.'));
+    }</code></pre></div>
+            <h3>5. Turn on a queue</h3>
+<p>A <a href="../concepts/queues.html">queue</a> is a table of jobs waiting to run. The request writes a job into it and answers immediately. A separate worker process picks jobs up and runs them.</p>
+<p>The database driver needs no extra service, which is why this course uses it. The migration creates the <code>jobs</code> table.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:queue-table
+php artisan migrate
+
+# .env
+QUEUE_CONNECTION=database</code></pre></div>
+            <h3>6. Write the job</h3>
+<p>A <a href="../concepts/jobs.html">job</a> is a class with a <code>handle()</code> that does the work. <code>ShouldQueue</code> is what makes it run in the worker instead of inside the request.</p>
+<p><code>tries</code> and <code>backoff</code> are the retry policy: three attempts, thirty seconds apart. A job that fails all three is written to the <code>failed_jobs</code> table rather than disappearing.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Jobs/Users/SendWelcomeEmailJob.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Jobs\Users;
+
+use App\Models\User;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
+
+final class SendWelcomeEmailJob implements ShouldQueue
+{
+    use Queueable;
+
+    public int $tries = 3;
+
+    public int $backoff = 30;
+
+    public function __construct(public readonly User $user)
+    {
+    }
+
+    public function handle(): void
+    {
+        Log::info('Welcome notification sent.', [
+            'user_id' =&gt; $this-&gt;user-&gt;id,
+            'email'   =&gt; $this-&gt;user-&gt;email,
+        ]);
+    }
+}</code></pre></div>
+            <h3>7. Dispatch after the commit, not before</h3>
+<p><code>-&gt;afterCommit()</code> is the detail that matters. Without it the worker can pick the job up while the transaction is still open, find no user with that id, and fail on a record that is about to exist.</p>
+<p>With it, the job is only pushed once the row is committed, so the worker always sees the user it was told about.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/CreateUserAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">SendWelcomeEmailJob::dispatch($user)-&gt;afterCommit();</code></pre></div>
+            <h3>8. Know where events would go, and why this course does not use one</h3>
+<p>An <a href="../concepts/events-and-listeners.html">event and listener</a> pair lets several things react to one fact without the action knowing about them: send the email, write an audit line, notify Slack.</p>
+<p>This course has exactly one reaction, so the action dispatches the job directly. An event layer with one listener is indirection with no benefit. When a second reaction appears, that is the moment to introduce the event.</p>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. Two of them use <code>Queue::fake()</code>, which records what would have been queued without running a worker.</p>
+            <h3>1. A create queues exactly one job</h3>
+<p>One user, one job. Two jobs would mean the dispatch is duplicated somewhere.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserWritePathTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Jobs\Users\SendWelcomeEmailJob;
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
+use Tests\TestCase;
+
+class UserWritePathTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this-&gt;seed(RoleSeeder::class);
+    }
+
+    public function test_store_creates_the_user_and_queues_one_welcome_job(): void
+    {
+        Queue::fake();
+
+        $admin = User::create(['name' =&gt; 'Admin', 'email' =&gt; 'admin@example.com', 'password' =&gt; 'secret']);
+        $admin-&gt;assignRole('super-admin');
+
+        $this-&gt;actingAs($admin)-&gt;postJson('/dashboard/users', [
+            'name'                  =&gt; 'New Person',
+            'email'                 =&gt; 'new@example.com',
+            'password'              =&gt; 'longpassword1',
+            'password_confirmation' =&gt; 'longpassword1',
+        ])-&gt;assertRedirect();
+
+        $this-&gt;assertDatabaseHas('users', ['email' =&gt; 'new@example.com']);
+        Queue::assertPushed(SendWelcomeEmailJob::class, 1);
+    }
+
+    public function test_a_failing_second_write_rolls_back_the_first(): void
+    {
+        try {
+            \Illuminate\Support\Facades\DB::transaction(function (): void {
+                User::create(['name' =&gt; 'Half', 'email' =&gt; 'half@example.com', 'password' =&gt; 'secret']);
+
+                throw new \RuntimeException('second write failed');
+            });
+        } catch (\RuntimeException) {
+            // expected
+        }
+
+        $this-&gt;assertSame(0, User::query()-&gt;count());
+    }
+}</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Two passing tests. The second proves the rollback.</p>
+            </div>
+            <h3>2. The worker runs the job</h3>
+<p>With a real queue driver, create a user and then run one job. The log line is the evidence that the job ran outside the request.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan queue:work --once
+tail -n 5 storage/logs/laravel.log</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A log entry reading <code>Welcome notification sent.</code> with the new user's id and email.</p>
+            </div>
+            <h3>3. Bulk delete skips the actor and leaves no orphan rows</h3>
+<p>Three users, one of them the person doing the deleting. Two rows soft deleted, one role row per user removed, and the actor untouched.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/BulkDeleteTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class BulkDeleteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_the_actor_is_skipped_and_the_rest_are_soft_deleted(): void
+    {
+        $this-&gt;seed(RoleSeeder::class);
+
+        $admin = User::create(['name' =&gt; 'Admin', 'email' =&gt; 'admin@example.com', 'password' =&gt; 'secret']);
+        $admin-&gt;assignRole('super-admin');
+
+        $a = User::create(['name' =&gt; 'A', 'email' =&gt; 'a@example.com', 'password' =&gt; 'secret']);
+        $b = User::create(['name' =&gt; 'B', 'email' =&gt; 'b@example.com', 'password' =&gt; 'secret']);
+        $a-&gt;assignRole('staff');
+        $b-&gt;assignRole('staff');
+
+        $this-&gt;actingAs($admin)-&gt;postJson('/dashboard/users/bulk-destroy', [
+            'ids' =&gt; [$admin-&gt;id, $a-&gt;id, $b-&gt;id],
+        ])-&gt;assertRedirect();
+
+        $this-&gt;assertNotSoftDeleted('users', ['id' =&gt; $admin-&gt;id]);
+        $this-&gt;assertSoftDeleted('users', ['id' =&gt; $a-&gt;id]);
+        $this-&gt;assertSoftDeleted('users', ['id' =&gt; $b-&gt;id]);
+        $this-&gt;assertDatabaseMissing('model_has_roles', ['model_id' =&gt; $a-&gt;id]);
+    }
+}</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>One passing test.</p>
+            </div>
+            <h3>4. The bulk request cleans its own input</h3>
+<p>The request receives ids from JavaScript, so it deduplicates and casts them before the rules run. Post a duplicated id and confirm the action runs once per user.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Requests/Dashboard/Users/BulkDeleteUsersRequest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    protected function prepareForValidation(): void
+    {
+        if (is_array($this-&gt;input('ids'))) {
+            $this-&gt;merge([
+                'ids' =&gt; array_values(array_unique(array_map('intval', $this-&gt;input('ids')))),
+            ]);
+        }
+    }
+
+    public function rules(): array
+    {
+        return [
+            'ids'   =&gt; ['required', 'array', 'min:1', 'max:500'],
+            'ids.*' =&gt; ['required', 'integer', Rule::exists('users', 'id')],
+        ];
+    }
+
+    public function authorize(): bool
+    {
+        return $this-&gt;user()?-&gt;can('bulkDelete', User::class) ?? false;
+    }</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The same number of deletions whether an id is posted once or three times.</p>
+            </div>
+            <h3>5. A queued job that fails is not lost</h3>
+<p>Check the failed jobs table after a job throws three times. The row holds the payload and the exception, which is how a failed welcome email is found later.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan queue:failed</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>An empty table when nothing failed, and the failing job's class name when one did.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>One action class per use case, with an <code>execute()</code> and no HTTP knowledge.</li>
+                <li>Every multi-table write is inside <code>DB::transaction()</code>.</li>
+                <li>The controller has no query, no write and no condition beyond authorization.</li>
+                <li>The job is dispatched with <code>-&gt;afterCommit()</code>.</li>
+                <li>The job has a retry policy, and the queue driver is set in <code>.env</code>.</li>
+                <li>No event layer exists for a single listener.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 08 limits how often any of this can be called, with named limiters declared in the service provider and read from config.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

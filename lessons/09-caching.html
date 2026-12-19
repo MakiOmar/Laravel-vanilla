@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 09: Caching and public endpoints | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link active" href="09-caching.html" aria-current="page">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 09</span>
+            <h1>Caching and public endpoints</h1>
+            <p>By the end of this lesson one public endpoint answers from the cache instead of the database, every write makes that answer stale on purpose, and the dashboard is marked so that neither a browser nor a search engine ever keeps a copy.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/caching.html">Caching</a>: keeping a computed answer so the next request does not recompute it</li>
+                <li><a href="../concepts/cache-keys.html">Cache keys</a>: the name a cached value is stored under</li>
+                <li><a href="../concepts/cache-invalidation.html">Cache invalidation</a>: deciding when a cached value stops being true</li>
+                <li><a href="../concepts/http-cache-headers.html">HTTP cache headers</a>: instructions to browsers and proxies about keeping a copy</li>
+                <li><a href="../concepts/noindex.html">noindex</a>: an instruction to search engines not to list a page</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 08, because the public endpoint gets its own limiter. You will use the <a href="../concepts/named-limiters.html">named limiter</a> from lesson 08 and the <a href="../concepts/environment-and-config.html">config file</a> from lesson 01.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Caching is the only way to make a read cheaper than reading, and it is also the easiest way to serve a wrong answer confidently. The order matters: first decide what may be cached, then name it, then decide when it dies.</p>
+<p>This lesson also handles the other kind of caching, the one outside the application. A browser or a search engine keeping a copy of an admin page is a data leak with no server error attached, which is why the headers come last and the noindex header comes with them.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Seven steps. The first decision is the one people skip.</p>
+            <h3>1. Decide what may be cached and what may not</h3>
+<p><a href="../concepts/caching.html">Caching</a> stores a computed answer so the next request does not compute it again. It is right for an answer that is the same for everyone and expensive to compute.</p>
+<p>The users list is neither. It is different per page, it must reflect a delete immediately, and it is behind authorization. Caching it would mean invalidating on every write and every role change, and a bug there shows a staff user a list they should not see.</p>
+<p>A public count is the opposite: the same for everyone, cheap to serve, and stale by a minute without harm. That is what this lesson caches.</p>
+            <h3>2. Add the public endpoint</h3>
+<p>A public endpoint answers without a session. It has its own limiter from lesson 08, and it returns counts only, never rows.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>config/public-endpoints.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+return [
+    'stats_ttl_seconds' =&gt; (int) env('PUBLIC_STATS_TTL_SECONDS', 60),
+    'stats_max_age'     =&gt; (int) env('PUBLIC_STATS_MAX_AGE', 60),
+];</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::get('/api/public/stats', PublicStatsController::class)
+    -&gt;middleware('throttle:public-read')
+    -&gt;name('public.stats');</code></pre></div>
+            <h3>3. Name the cached value</h3>
+<p>A <a href="../concepts/cache-keys.html">cache key</a> is the name a value is stored under. It has to be unique, stable and describable, or the next person cannot find the value to delete it.</p>
+<p>This key carries a version number. The version is a counter that only goes up, so invalidating the cache is one increment, and every old key becomes unreachable and expires on its own. That trick is called a sentinel, and it avoids hunting for keys to delete.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Support/UserStatsCache.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\Cache;
+
+final class UserStatsCache
+{
+    private const VERSION_KEY = 'users:stats:version';
+
+    public static function key(): string
+    {
+        return 'users:stats:v' . self::version();
+    }
+
+    public static function version(): int
+    {
+        return (int) Cache::get(self::VERSION_KEY, 1);
+    }
+
+    public static function bump(): void
+    {
+        Cache::forever(self::VERSION_KEY, self::version() + 1);
+    }
+}</code></pre></div>
+            <h3>4. Remember the answer under that key</h3>
+<p><code>Cache::remember($key, $seconds, $callback)</code> returns the cached value when there is one, and otherwise runs the callback, stores the result and returns it.</p>
+<p>The callback only runs on a miss, so a count of a large table runs once a minute instead of once per request.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/PublicStatsController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Support\UserStatsCache;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
+
+final class PublicStatsController extends Controller
+{
+    public function __invoke(): JsonResponse
+    {
+        $ttl = (int) config('public-endpoints.stats_ttl_seconds', 60);
+
+        $stats = Cache::remember(UserStatsCache::key(), $ttl, fn (): array =&gt; [
+            'users'      =&gt; User::query()-&gt;count(),
+            'verified'   =&gt; User::query()-&gt;whereNotNull('email_verified_at')-&gt;count(),
+            'generated'  =&gt; now()-&gt;toIso8601String(),
+        ]);
+
+        return response()
+            -&gt;json($stats)
+            -&gt;header('Cache-Control', 'public, max-age=' . (int) config('public-endpoints.stats_max_age', 60));
+    }
+}</code></pre></div>
+            <h3>5. Invalidate it from the writes, not from a cron job</h3>
+<p><a href="../concepts/cache-invalidation.html">Cache invalidation</a> is the decision about when a cached value stops being true. Here the writes are the only thing that changes the numbers, so the actions bump the version after they write.</p>
+<p>Bumping after a rollback is harmless, because the worst case is one recompute. Forgetting to bump is not harmless: the endpoint reports the old count for a full minute after a delete, and nobody can explain it.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Actions/Users/CreateUserAction.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">use App\Support\UserStatsCache;
+
+public function execute(array $data): User
+{
+    return DB::transaction(function () use ($data): User {
+        $user = User::create($data);
+
+        SendWelcomeEmailJob::dispatch($user)-&gt;afterCommit();
+        UserStatsCache::bump();
+
+        return $user;
+    });
+}</code></pre></div>
+            <h3>6. Tell the browser and the proxies what to keep</h3>
+<p><a href="../concepts/http-cache-headers.html">Cache-Control</a> is the header that decides whether anything between your server and the person keeps a copy.</p>
+<p><code>public, max-age=60</code> on the stats endpoint allows a shared cache to keep it for a minute. <code>private, no-store</code> on the dashboard forbids every copy, including the browser's back button cache.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Middleware/NoIndexAdminHeaders.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class NoIndexAdminHeaders
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = $next($request);
+
+        $response-&gt;headers-&gt;set('X-Robots-Tag', 'noindex, nofollow');
+        $response-&gt;headers-&gt;set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+
+        return $response;
+    }
+}</code></pre></div>
+            <h3>7. Keep the dashboard out of search results</h3>
+<p><a href="../concepts/noindex.html">noindex</a> is an instruction to a search engine, and for an admin page it is not optional. A crawled URL with a session in it can end up in an index, and a cached copy of an admin page is a data leak that produces no error anywhere.</p>
+<p>Register the middleware as an alias and add it to the dashboard group, next to <code>auth</code>.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>bootstrap/app.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">-&gt;withMiddleware(function (Middleware $middleware): void {
+    $middleware-&gt;alias([
+        'noindex' =&gt; \App\Http\Middleware\NoIndexAdminHeaders::class,
+    ]);
+})</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::middleware(['auth', 'noindex'])
+    -&gt;prefix('dashboard')
+    -&gt;name('dashboard.')
+    -&gt;group(function (): void {
+        // the routes from lesson 08
+    });</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Six checks. Three of them are headers, which is where most caching bugs live.</p>
+            <h3>1. The second request is served from the cache</h3>
+<p>The generated timestamp is the evidence: it changes only when the cache misses.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/api/public/stats"; echo
+curl -s "http://127.0.0.1:8000/api/public/stats"; echo</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The same <code>generated</code> timestamp twice.</p>
+            </div>
+            <h3>2. A write makes the answer fresh</h3>
+<p>Create a user through the dashboard, then read the endpoint again.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/api/public/stats"; echo</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A higher <code>users</code> count and a new <code>generated</code> timestamp, without waiting for the minute to pass.</p>
+            </div>
+            <h3>3. The public endpoint is cacheable and limited</h3>
+<p>Read the headers, not the body.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -D - -o /dev/null "http://127.0.0.1:8000/api/public/stats" | grep -i "cache-control\|x-ratelimit"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>Cache-Control: public, max-age=60</code> and the limiter's <code>X-RateLimit-*</code> headers.</p>
+            </div>
+            <h3>4. The dashboard forbids every copy and every index</h3>
+<p>This is the check that matters for an admin page.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -D - -o /dev/null -H "Accept: application/json" \
+  "http://127.0.0.1:8000/dashboard/users" | grep -i "cache-control\|x-robots-tag"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>Cache-Control: private, no-store, no-cache, must-revalidate</code> and <code>X-Robots-Tag: noindex, nofollow</code>. A 401 here means the cookie or session is missing, which also proves the middleware order.</p>
+            </div>
+            <h3>5. The invalidation is tested</h3>
+<p>One test proves the cache is used, and that a write through the action replaces the answer.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/PublicStatsCacheTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Actions\Users\CreateUserAction;
+use App\Support\UserStatsCache;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Queue;
+use Tests\TestCase;
+
+class PublicStatsCacheTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_a_write_invalidates_the_cached_count(): void
+    {
+        Queue::fake();
+        Cache::flush();
+
+        $this-&gt;getJson('/api/public/stats')-&gt;assertJsonPath('users', 0);
+
+        app(CreateUserAction::class)-&gt;execute([
+            'name'     =&gt; 'New Person',
+            'email'    =&gt; 'new@example.com',
+            'password' =&gt; 'longpassword1',
+        ]);
+
+        $this-&gt;assertSame(2, UserStatsCache::version());
+
+        $this-&gt;getJson('/api/public/stats')-&gt;assertJsonPath('users', 1);
+    }
+}</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>One passing test.</p>
+            </div>
+            <h3>6. Nothing private is in the public answer</h3>
+<p>Read the whole response once and check it by eye. Counts and a timestamp, no names, no emails, no ids.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/api/public/stats"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Three keys, none of them a row from the users table.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>The cached value has a key builder, not a string typed at the call site.</li>
+                <li>Every write that changes the answer bumps the version.</li>
+                <li>The dashboard sends <code>no-store</code> and <code>noindex</code>.</li>
+                <li>The public endpoint sends an explicit <code>Cache-Control</code> and a limiter.</li>
+                <li>No cached response contains per-user data.</li>
+                <li>The TTL comes from config, with a default.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 10 builds the pages themselves: one layout, a handful of components, and the list and form views that replace the JSON.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

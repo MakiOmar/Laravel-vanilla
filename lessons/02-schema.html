@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 02: Schema and indexes | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link active" href="02-schema.html" aria-current="page">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 02</span>
+            <h1>Schema and indexes</h1>
+            <p>By the end of this lesson the users table has every column the course needs, an index for each column the list page sorts or filters on, a foreign key that cannot point at nothing, and a soft delete you can undo. You will also be able to roll the whole thing back.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/migrations.html">Migrations</a>: the schema written as versioned files instead of clicks</li>
+                <li><a href="../concepts/eloquent-model.html">Eloquent model</a>: a PHP class that stands for one database table</li>
+                <li><a href="../concepts/indexes.html">Indexes</a>: a lookup structure the database keeps so it can find rows without reading all of them</li>
+                <li><a href="../concepts/foreign-keys.html">Foreign keys</a>: a column the database forces to match a row in another table</li>
+                <li><a href="../concepts/soft-deletes.html">Soft deletes</a>: marking a row as deleted instead of removing it</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 01, because the project must exist and strict mode must be on before you touch the database. You will use <a href="../concepts/composer-and-artisan.html">Artisan</a> for the commands and <a href="../concepts/project-structure.html">project structure</a> for the place the schema files live.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Every later lesson reads and writes this table. If the columns and the indexes are decided here, lesson 03 can promise a fixed query count and lesson 09 can cache a page without guessing what it depends on. If they are decided later, the schema changes under code that already trusts it.</p>
+<p>Indexes come before queries on purpose. An index is cheap to add while the table is empty and expensive to reason about once five pages of code assume the current shape.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Six steps. Each one changes the schema with a file you can run forward and backward, so nothing is done by clicking around in a database tool.</p>
+            <h3>1. Decide the columns before you write the file</h3>
+<p>The default Laravel users table already has <code>id</code>, <code>name</code>, <code>email</code>, <code>email_verified_at</code>, <code>password</code>, <code>remember_token</code> and timestamps. This course adds three things: a nullable <code>invited_by_id</code> that points at another user, a <code>deleted_at</code> for soft deletes, and indexes on the columns the list page will sort and search.</p>
+<p>Write that list down first. A migration is a decision written as a file, and a file written before the decision is just noise in the history.</p>
+            <h3>2. Create the migration file</h3>
+<p>A <a href="../concepts/migrations.html">migration</a> is a PHP file with an <code>up()</code> that applies a change and a <code>down()</code> that reverses it. Laravel records each one in a <code>migrations</code> table, so a file runs once and never again.</p>
+<p><code>--table=users</code> tells the generator which existing table the file edits.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:migration add_columns_and_indexes_to_users_table --table=users</code></pre></div>
+            <h3>3. Write up() and down()</h3>
+<p>One file, three changes, and a <code>down()</code> that removes exactly those three in the reverse order. An <a href="../concepts/indexes.html">index</a> is what lets the database find rows without reading every row, and a <a href="../concepts/foreign-keys.html">foreign key</a> is what stops a column pointing at a user who does not exist.</p>
+<p><code>nullOnDelete()</code> is deliberate: if the inviter is deleted, the invited user stays and the column becomes null. Deleting a person must not delete the people they invited.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>database/migrations/2026_11_17_000001_add_columns_and_indexes_to_users_table.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table): void {
+            $table-&gt;foreignId('invited_by_id')
+                -&gt;nullable()
+                -&gt;after('id')
+                -&gt;constrained('users')
+                -&gt;nullOnDelete();
+
+            $table-&gt;index('name');
+            $table-&gt;index('created_at');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table): void {
+            $table-&gt;dropIndex(['created_at']);
+            $table-&gt;dropIndex(['name']);
+            $table-&gt;dropConstrainedForeignId('invited_by_id');
+        });
+    }
+};</code></pre></div>
+            <h3>4. Add soft deletes in their own migration</h3>
+<p>A <a href="../concepts/soft-deletes.html">soft delete</a> is a <code>deleted_at</code> timestamp instead of a deleted row. It gets its own file because it is its own decision, and because a reviewer can read the history and see when it was made.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:migration add_soft_deletes_to_users_table --table=users</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>database/migrations/2026_11_17_000002_add_soft_deletes_to_users_table.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table): void {
+            $table-&gt;softDeletes();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table): void {
+            $table-&gt;dropSoftDeletes();
+        });
+    }
+};</code></pre></div>
+            <h3>5. Run it, roll it back, run it again</h3>
+<p>Rolling back is the only proof that <code>down()</code> is real. If the rollback fails, the migration is not finished, no matter how well the application runs.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan migrate
+php artisan migrate:rollback --step=2
+php artisan migrate</code></pre></div>
+            <h3>6. Teach the model about the new columns</h3>
+<p>The <a href="../concepts/eloquent-model.html">Eloquent model</a> is the class that maps to the table. It needs to know which columns may be filled from a form, which need converting to a date or an integer, and that it uses soft deletes.</p>
+<p>Miss <code>$fillable</code> and a create silently drops the field. With strict mode on from lesson 01, that silence becomes an exception instead.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Models/User.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+class User extends Authenticatable
+{
+    use HasFactory;
+    use SoftDeletes;
+
+    /** @var list&lt;string&gt; */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'invited_by_id',
+    ];
+
+    /** @return array&lt;string, string&gt; */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' =&gt; 'datetime',
+            'password'          =&gt; 'hashed',
+            'invited_by_id'     =&gt; 'integer',
+        ];
+    }
+
+    public function inviter(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this-&gt;belongsTo(self::class, 'invited_by_id');
+    }
+}</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. The schema is not done until it can be built from nothing and taken apart again on a machine that has never seen it.</p>
+            <h3>1. The schema builds from zero</h3>
+<p><code>migrate:fresh</code> drops every table and runs every migration in order.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan migrate:fresh</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Every migration reports <code>DONE</code>, with no error.</p>
+            </div>
+            <h3>2. The rollback is clean</h3>
+<p>Two steps back, then forward again, with no error either way.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan migrate:rollback --step=2
+php artisan migrate</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Both commands report <code>DONE</code>. A failing rollback usually means a <code>down()</code> that drops a column a foreign key still uses.</p>
+            </div>
+            <h3>3. The indexes exist in the database</h3>
+<p>Read the table as the database sees it, not as the migration file describes it.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan db:table users</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The Indexes section lists <code>users_name_index</code>, <code>users_created_at_index</code>, the unique email index and the foreign key on <code>invited_by_id</code>.</p>
+            </div>
+            <h3>4. A soft delete hides the row without deleting it</h3>
+<p>Three numbers prove it: the count before, the count after, and the count including trashed rows.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; $u = App\Models\User::query()-&gt;first();
+&gt;&gt;&gt; $u-&gt;delete();
+&gt;&gt;&gt; App\Models\User::query()-&gt;count();        // one fewer
+&gt;&gt;&gt; App\Models\User::withTrashed()-&gt;count();  // unchanged</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The plain count drops by one and the <code>withTrashed()</code> count does not.</p>
+            </div>
+            <h3>5. The model writes what you give it</h3>
+<p>Create a user with an inviter and read it back. With strict mode on, a column missing from <code>$fillable</code> throws instead of being dropped.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; $inviter = App\Models\User::query()-&gt;first();
+&gt;&gt;&gt; $u = App\Models\User::create(['name' =&gt; 'Test', 'email' =&gt; 'test@example.com', 'password' =&gt; 'secret', 'invited_by_id' =&gt; $inviter-&gt;id]);
+&gt;&gt;&gt; $u-&gt;fresh()-&gt;inviter-&gt;name</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The inviter's name is printed, so the column saved and the relation works.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>Each schema change is its own migration, and each <code>down()</code> reverses its <code>up()</code> exactly.</li>
+                <li>No migration edits a table that a previous migration already changed in the same commit.</li>
+                <li><code>invited_by_id</code> is nullable and uses <code>nullOnDelete()</code>, so deleting an inviter keeps the invited user.</li>
+                <li>Indexes cover the columns the list page sorts and searches, and nothing else.</li>
+                <li><code>$fillable</code> and <code>casts()</code> name every column the code writes.</li>
+                <li>The soft delete trait is on the model, not only the migration.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 03 reads this table: one paginated query, one eager load, and a test that proves the query count does not grow with the number of rows.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

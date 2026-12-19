@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 04: Routes and the thin controller | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link active" href="04-routes.html" aria-current="page">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 04</span>
+            <h1>Routes and the thin controller</h1>
+            <p>By the end of this lesson every URL the application will ever answer exists, with a name you can link to, and the query from lesson 03 lives in a controller method instead of a closure in the routes file.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/routing.html">Routing</a>: the table that maps a URL to the code that answers it</li>
+                <li><a href="../concepts/controllers.html">Controllers</a>: the class whose methods answer routes</li>
+                <li><a href="../concepts/resource-routes.html">Resource routes</a>: one call that generates the seven standard CRUD routes</li>
+                <li><a href="../concepts/route-model-binding.html">Route model binding</a>: turning an id in the URL into a model before the method runs</li>
+                <li><a href="../concepts/http-verbs.html">HTTP verbs</a>: the method word in a request that says what it wants to do</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 03, because the query you move into the controller is the one you already proved. You will use the <a href="../concepts/eloquent-query-builder.html">Eloquent query builder</a> and the <a href="../concepts/eager-loading.html">eager load</a> from lesson 01.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>A route is the only part of a web application a user can see from outside. If the URLs are decided first, every later lesson adds behaviour behind a door that already has a name, and the links in lesson 10 have somewhere to point.</p>
+<p>Controllers come second because a controller with no route is unreachable code. Writing the routes first also forces the decision about which actions exist: this course has no <code>show</code> page, and the route list says so.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Seven steps. The four write actions exist as routes now and answer honestly that they are not built yet, so the whole URL surface can be tested from this lesson on.</p>
+            <h3>1. Read the routes the project already has</h3>
+<p><code>route:list</code> prints every URL the application answers, with the verb, the action and the name. Run it now, then run it again after every step in this lesson.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan route:list</code></pre></div>
+            <h3>2. Write the seven routes explicitly</h3>
+<p>A <a href="../concepts/routing.html">route</a> maps one URL and one <a href="../concepts/http-verbs.html">HTTP verb</a> to code. The verb matters: <code>GET</code> reads, <code>POST</code> creates, <code>PUT</code> replaces, <code>DELETE</code> removes.</p>
+<p>The prefix and the name prefix are set once for the group, so every URL starts with <code>/dashboard</code> and every name starts with <code>dashboard.</code> (note the trailing dot). Delete the closure from lesson 03 in the same edit; the query moves into the controller in step 4.</p>
+<p>These are written by hand rather than generated. <a href="../concepts/resource-routes.html">Route::resource</a> would write seven routes in one line, but this application has no <code>show</code> page, needs a bulk delete route that it will not generate, and puts a different limiter on the bulk route. Seven explicit lines say what exists.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+use App\Http\Controllers\Dashboard\UserController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('dashboard')
+    -&gt;name('dashboard.')
+    -&gt;group(function (): void {
+        Route::get('/users', [UserController::class, 'index'])-&gt;name('users.index');
+        Route::get('/users/create', [UserController::class, 'create'])-&gt;name('users.create');
+        Route::post('/users', [UserController::class, 'store'])-&gt;name('users.store');
+        Route::get('/users/{user}/edit', [UserController::class, 'edit'])-&gt;name('users.edit');
+        Route::put('/users/{user}', [UserController::class, 'update'])-&gt;name('users.update');
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])-&gt;name('users.destroy');
+        Route::post('/users/bulk-destroy', [UserController::class, 'bulkDestroy'])-&gt;name('users.bulk-destroy');
+    });</code></pre></div>
+            <h3>3. Order the routes so a literal wins over a placeholder</h3>
+<p><code>/users/create</code> and <code>/users/{user}</code> match the same shape. Laravel checks the routes in the order they are declared, so a literal segment has to come before a placeholder that could swallow it.</p>
+<p>This course has no <code>show</code> route, which removes the collision entirely. That is a decision worth writing down, because the next person will assume the seventh action exists.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">// Right: the literal comes first
+Route::get('/users/create', [UserController::class, 'create'])-&gt;name('users.create');
+Route::get('/users/{user}', [UserController::class, 'show'])-&gt;name('users.show');
+
+// Wrong: {user} matches the word "create" and the form never opens
+Route::get('/users/{user}', [UserController::class, 'show'])-&gt;name('users.show');
+Route::get('/users/create', [UserController::class, 'create'])-&gt;name('users.create');</code></pre></div>
+            <h3>4. Create the controller and move the query into it</h3>
+<p>A <a href="../concepts/controllers.html">controller</a> is a class whose methods answer routes. It receives the request, asks for what it needs and returns a response. It should not contain business rules, which is why every later lesson moves work out of it.</p>
+<p>Paste the query from lesson 03 into <code>index()</code> unchanged. This is a move, not a rewrite: the proof from lesson 03 still has to pass afterwards.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:controller Dashboard/UserController</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Dashboard;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+
+class UserController extends Controller
+{
+    public function index(): JsonResponse
+    {
+        $users = User::query()
+            -&gt;select(['id', 'name', 'email', 'invited_by_id', 'created_at'])
+            -&gt;with('inviter:id,name')
+            -&gt;latest('id')
+            -&gt;paginate(15);
+
+        return response()-&gt;json($users);
+    }
+}</code></pre></div>
+            <h3>5. Let the route fetch the model</h3>
+<p><a href="../concepts/route-model-binding.html">Route model binding</a> turns <code>{user}</code> into a <code>User</code> before your method runs. A missing id becomes a 404 without a line of code, and the method signature says what the URL carries.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    public function edit(User $user): JsonResponse
+    {
+        // Filled in lesson 10 with the form view.
+        return response()-&gt;json(['user' =&gt; $user-&gt;only(['id', 'name', 'email'])]);
+    }
+
+    public function destroy(User $user): JsonResponse
+    {
+        // Filled in lesson 07 with the action and the queued job.
+        return response()-&gt;json(['detail' =&gt; 'destroy() arrives in lesson 07'], 501);
+    }</code></pre></div>
+            <h3>6. Fill the remaining methods with an honest placeholder</h3>
+<p>The four write methods answer <code>501 Not Implemented</code> until their lesson fills them. That is not laziness: it keeps every route testable from today, and a reviewer can see exactly which actions are still open.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    public function create(): JsonResponse
+    {
+        return response()-&gt;json(['detail' =&gt; 'create() arrives in lesson 10'], 501);
+    }
+
+    public function store(): JsonResponse
+    {
+        return response()-&gt;json(['detail' =&gt; 'store() arrives in lesson 05'], 501);
+    }
+
+    public function update(User $user): JsonResponse
+    {
+        return response()-&gt;json(['detail' =&gt; 'update() arrives in lesson 07'], 501);
+    }
+
+    public function bulkDestroy(): JsonResponse
+    {
+        return response()-&gt;json(['detail' =&gt; 'bulkDestroy() arrives in lesson 07'], 501);
+    }</code></pre></div>
+            <h3>7. Link by name, never by URL</h3>
+<p>Every route has a name. Views, redirects and tests use <code>route('dashboard.users.index')</code>, so changing <code>/dashboard/users</code> to <code>/admin/users</code> is one edit in one file.</p>
+<p>Use <code>-&gt;name()</code> on every route. An unnamed route cannot be referenced, and the only way left to reach it is a hardcoded string.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; route('dashboard.users.index');
+&gt;&gt;&gt; route('dashboard.users.edit', ['user' =&gt; 1]);</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. The route list is the evidence that the surface is complete.</p>
+            <h3>1. Every route exists with a name</h3>
+<p>Seven routes, each with a verb, a URI, an action and a name.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan route:list --path=dashboard</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Seven rows. The verbs read <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, and the names all start with <code>dashboard.users.</code>.</p>
+            </div>
+            <h3>2. The read path still works from the controller</h3>
+<p>The lesson 03 proof, now served by <code>index()</code>.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/dashboard/users" | head -20</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The same JSON as before, with <code>data</code> and the page numbers.</p>
+            </div>
+            <h3>3. A missing id is a 404, not an error page</h3>
+<p>Route model binding answers before your code runs.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:8000/dashboard/users/99999/edit"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>404</code>.</p>
+            </div>
+            <h3>4. A write route is wired and honest</h3>
+<p>The placeholder proves the route reaches the method.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -X POST "http://127.0.0.1:8000/dashboard/users" \
+  -H "Accept: application/json" </code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>501</code> with the message naming the lesson that fills it. A <code>419</code> instead means the CSRF token is missing, which is correct behaviour for a browser form and expected here.</p>
+            </div>
+            <h3>5. The names resolve</h3>
+<p>A name that does not resolve is a broken link waiting to be written.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; route('dashboard.users.index');
+&gt;&gt;&gt; route('dashboard.users.edit', ['user' =&gt; 1]);</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Two full URLs, the second containing the id you passed.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>Every route has a name, and nothing links to a URL string.</li>
+                <li>The routes file contains no queries and no conditions.</li>
+                <li>The controller returns responses and calls nothing that belongs in a later lesson.</li>
+                <li>No <code>show</code> route, and the reason is written down.</li>
+                <li>Placeholders say which lesson fills them, so the review can tell work from debt.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 05 fills <code>store()</code> and <code>update()</code> with validation, in its own class, before a single column is written.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 05: Validation | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link active" href="05-validation.html" aria-current="page">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 05</span>
+            <h1>Validation</h1>
+            <p>By the end of this lesson the create and update actions accept only input that passes a named set of rules, reject everything else with a message per field, and store exactly the columns the rules allow and nothing more.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/form-requests.html">Form requests</a>: a class that holds one action's validation rules</li>
+                <li><a href="../concepts/validation-rules.html">Validation rules</a>: the list of conditions a field must pass</li>
+                <li><a href="../concepts/prepare-for-validation.html">prepareForValidation</a>: the step that cleans input before the rules look at it</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 04, because validation runs inside <code>store()</code> and <code>update()</code>, which are stubs until now. You will use the <a href="../concepts/eloquent-model.html">Eloquent model</a> from lesson 02 and the <a href="../concepts/controllers.html">controller</a> from lesson 04.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Everything that reaches the application comes from outside it, and none of it can be trusted: not a form, not a query string, not a JSON body, not a hidden field. Validation is the one place where input becomes a known shape.</p>
+<p>It comes before authorization and before the write path on purpose. Rules decide whether the data is well formed; permission decides whether this user may send it; the action decides what to store. Mixing them is how a controller ends up with forty lines that no test can separate.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Seven steps. The rules live in their own classes, one per action, from the first line.</p>
+            <h3>1. Generate the form request</h3>
+<p>A <a href="../concepts/form-requests.html">form request</a> is a class holding the rules for one action. Laravel resolves it automatically when a controller method type-hints it, and rejects the request before the method body runs.</p>
+<p>Two classes, because create and update do not have the same rules: an update must allow the user's own email.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:request Dashboard/Users/StoreUserRequest
+php artisan make:request Dashboard/Users/UpdateUserRequest</code></pre></div>
+            <h3>2. Write the rules for create</h3>
+<p><a href="../concepts/validation-rules.html">Validation rules</a> are strings in an array, and each one is a separate condition. <code>required</code> means present and not empty, <code>email</code> means the value parses as an email address, <code>max:255</code> means at most 255 characters.</p>
+<p><code>Rule::unique('users', 'email')</code> asks the database whether the value is already taken. <code>confirmed</code> makes Laravel compare the value with a second field named <code>password_confirmation</code>.</p>
+<p><code>authorize()</code> returns <code>true</code> for now. Lesson 06 replaces it with a permission check; leaving it at <code>true</code> without a note would be the kind of debt this course does not allow.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Requests/Dashboard/Users/StoreUserRequest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Dashboard\Users;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class StoreUserRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        // Lesson 06 replaces this with the policy check.
+        return true;
+    }
+
+    /** @return array&lt;string, list&lt;mixed&gt;&gt; */
+    public function rules(): array
+    {
+        return [
+            'name'          =&gt; ['required', 'string', 'max:255'],
+            'email'         =&gt; ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
+            'password'      =&gt; ['required', 'string', 'min:12', 'confirmed'],
+            'invited_by_id' =&gt; ['nullable', 'integer', Rule::exists('users', 'id')],
+        ];
+    }
+}</code></pre></div>
+            <h3>3. Normalise the input before the rules run</h3>
+<p><a href="../concepts/prepare-for-validation.html">prepareForValidation</a> runs before the rules, so it is the place to trim spaces and lowercase an email. If you normalise after validation, <code>ada@example.com</code> and <code>Ada@Example.com</code> pass as two different values and the unique rule lets the second one through.</p>
+<p>It also keeps the stored value consistent, which matters for the unique index and for logging in.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Requests/Dashboard/Users/StoreUserRequest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    protected function prepareForValidation(): void
+    {
+        $this-&gt;merge([
+            'name'  =&gt; is_string($this-&gt;input('name')) ? trim($this-&gt;input('name')) : $this-&gt;input('name'),
+            'email' =&gt; is_string($this-&gt;input('email')) ? mb_strtolower(trim($this-&gt;input('email'))) : $this-&gt;input('email'),
+        ]);
+    }</code></pre></div>
+            <h3>4. Write the rules for update</h3>
+<p>An update must allow the email the row already has, or saving an unchanged form fails its own unique rule. <code>-&gt;ignore()</code> excludes the row being edited.</p>
+<p>The password is optional on update: an empty field means keep the current one, so the rule changes from <code>required</code> to <code>sometimes</code> with a <code>nullable</code> guard.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Requests/Dashboard/Users/UpdateUserRequest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Dashboard\Users;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdateUserRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        // Lesson 06 replaces this with the policy check.
+        return true;
+    }
+
+    /** @return array&lt;string, list&lt;mixed&gt;&gt; */
+    public function rules(): array
+    {
+        return [
+            'name'  =&gt; ['required', 'string', 'max:255'],
+            'email' =&gt; [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')-&gt;ignore($this-&gt;route('user')),
+            ],
+            'password' =&gt; ['sometimes', 'nullable', 'string', 'min:12', 'confirmed'],
+        ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this-&gt;merge([
+            'name'  =&gt; is_string($this-&gt;input('name')) ? trim($this-&gt;input('name')) : $this-&gt;input('name'),
+            'email' =&gt; is_string($this-&gt;input('email')) ? mb_strtolower(trim($this-&gt;input('email'))) : $this-&gt;input('email'),
+        ]);
+    }
+}</code></pre></div>
+            <h3>5. Type-hint the request in the controller</h3>
+<p>The type-hint is the whole integration. When <code>store()</code> asks for <code>StoreUserRequest</code>, Laravel validates before calling the method. On failure the method never runs.</p>
+<p><code>validated()</code> returns only the keys that have rules. That is the whitelist: a hidden field the form never declared cannot reach the database, even if someone adds it with a browser console.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    public function store(StoreUserRequest $request): RedirectResponse
+    {
+        User::create($request-&gt;validated());
+
+        return redirect()
+            -&gt;route('dashboard.users.index')
+            -&gt;with('status', __('User created.'));
+    }
+
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
+    {
+        $user-&gt;update($request-&gt;validated());
+
+        return redirect()
+            -&gt;route('dashboard.users.index')
+            -&gt;with('status', __('User updated.'));
+    }</code></pre></div>
+            <h3>6. Know what a failure looks like</h3>
+<p>A browser form is redirected back with the errors in the session and the old input kept. A request that asks for JSON gets <code>422</code> with an <code>errors</code> object keyed by field.</p>
+<p>Both come from the same class. You do not write either response.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -X POST "http://127.0.0.1:8000/dashboard/users" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"","email":"not-an-email","password":"short"}'</code></pre></div>
+            <h3>7. Write the tests</h3>
+<p>Four tests: a rejected empty body, a rejected duplicate email, an accepted email on update, and a normalised email that is stored lowercased.</p>
+<p>Note the fourth test posts an extra key. The assertion is that it did not reach the model.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserValidationTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class UserValidationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_store_rejects_an_empty_body(): void
+    {
+        $this-&gt;postJson('/dashboard/users', [])
+            -&gt;assertStatus(422)
+            -&gt;assertJsonValidationErrors(['name', 'email', 'password']);
+    }
+
+    public function test_email_must_be_unique(): void
+    {
+        User::create(['name' =&gt; 'Ada', 'email' =&gt; 'ada@example.com', 'password' =&gt; 'secret']);
+
+        $this-&gt;postJson('/dashboard/users', [
+            'name'                  =&gt; 'Ada Again',
+            'email'                 =&gt; 'ada@example.com',
+            'password'              =&gt; 'longpassword1',
+            'password_confirmation' =&gt; 'longpassword1',
+        ])-&gt;assertJsonValidationErrors(['email']);
+    }
+
+    public function test_input_is_normalised_before_it_is_stored(): void
+    {
+        $this-&gt;postJson('/dashboard/users', [
+            'name'                  =&gt; '  Ada  ',
+            'email'                 =&gt; '  ADA@Example.COM  ',
+            'password'              =&gt; 'longpassword1',
+            'password_confirmation' =&gt; 'longpassword1',
+            'is_admin'              =&gt; true,
+        ])-&gt;assertRedirect();
+
+        $user = User::query()-&gt;where('email', 'ada@example.com')-&gt;firstOrFail();
+
+        $this-&gt;assertSame('Ada', $user-&gt;name);
+        $this-&gt;assertArrayNotHasKey('is_admin', $user-&gt;getAttributes());
+    }
+
+    public function test_update_allows_the_unchanged_email(): void
+    {
+        $user = User::create(['name' =&gt; 'Ada', 'email' =&gt; 'ada@example.com', 'password' =&gt; 'secret']);
+
+        $this-&gt;putJson("/dashboard/users/{$user-&gt;id}", [
+            'name'  =&gt; 'Ada Lovelace',
+            'email' =&gt; 'ada@example.com',
+        ])-&gt;assertRedirect();
+
+        $this-&gt;assertSame('Ada Lovelace', $user-&gt;fresh()-&gt;name);
+    }
+}</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. The first two are the ones a reviewer runs by hand before reading any code.</p>
+            <h3>1. An empty body is rejected, field by field</h3>
+<p>Each missing field gets its own message, not one generic error.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -X POST "http://127.0.0.1:8000/dashboard/users" \
+  -H "Accept: application/json" -H "Content-Type: application/json" -d '{}'</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>422</code> with <code>errors.name</code>, <code>errors.email</code> and <code>errors.password</code>.</p>
+            </div>
+            <h3>2. A duplicate email is rejected</h3>
+<p>Post the email of a user that already exists.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -X POST "http://127.0.0.1:8000/dashboard/users" \
+  -H "Accept: application/json" -H "Content-Type: application/json" \
+  -d '{"name":"Ada","email":"user1@example.com","password":"longpassword1","password_confirmation":"longpassword1"}'</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>422</code> with only <code>errors.email</code>.</p>
+            </div>
+            <h3>3. The tests pass</h3>
+<p>Four tests, all green.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test --filter=UserValidationTest</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Four passing tests, no skipped ones.</p>
+            </div>
+            <h3>4. The stored email is normalised</h3>
+<p>Read the row back, not the response.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; App\Models\User::query()-&gt;latest('id')-&gt;first()-&gt;only(['name', 'email']);</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A trimmed name and a lowercase email.</p>
+            </div>
+            <h3>5. A field with no rule cannot be written</h3>
+<p>The fourth test covers it. Confirm it by posting <code>is_admin=true</code> and checking the row has no such attribute.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test --filter=test_input_is_normalised_before_it_is_stored</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>One passing test.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>One request class per action, named after the action.</li>
+                <li>No <code>$request-&gt;validate()</code> in the controller, and no <code>$request-&gt;all()</code> anywhere near a write.</li>
+                <li>Normalisation happens in <code>prepareForValidation()</code>, before the rules.</li>
+                <li>The update request ignores the row being edited.</li>
+                <li><code>authorize()</code> has a comment naming lesson 06, or the policy check itself.</li>
+                <li>Every rule that references a table uses <code>Rule::</code> objects, not a string with a table name.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 06 decides who may call these actions at all, and gives every model a policy with one method per action.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

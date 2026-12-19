@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 03: The read path | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link active" href="03-read-path.html" aria-current="page">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 03</span>
+            <h1>The read path</h1>
+            <p>By the end of this lesson one URL returns a page of users, newest first, with each user's inviter already loaded, and a test proves the number of database queries does not change whether the page holds one row or forty.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>: the chain of methods that describes a query before it runs</li>
+                <li><a href="../concepts/n-plus-one.html">The N+1 problem</a>: one query for the list plus one more for every row</li>
+                <li><a href="../concepts/eager-loading.html">Eager loading</a>: loading a relation for the whole page in one query, up front</li>
+                <li><a href="../concepts/pagination.html">Pagination</a>: returning one page of rows instead of all of them</li>
+                <li><a href="../concepts/query-count-test.html">Query count test</a>: a test that counts the SQL a request runs</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 02, because the table, the columns and the indexes are what this lesson reads. You will use the <a href="../concepts/eloquent-model.html">Eloquent model</a> from lesson 02 and the <a href="../concepts/strict-mode.html">strict mode</a> from lesson 01.</p>
+<p>This lesson also needs one thing it does not teach: a <a href="../concepts/routing.html">route</a>, which is a URL mapped to code. Lesson 04 covers routes properly. Here you write one closure so the query has somewhere to live.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>The read path is the part of the application that runs on every visit, so it is where a beginner's mistake costs the most. Two mistakes in particular: loading a relation one row at a time, and loading a table with no limit. Both work perfectly with ten rows and both fail with ten thousand.</p>
+<p>This lesson fixes them in the smallest possible surface, before a controller, a view or a filter exists. Then every later lesson inherits a read path that is already correct.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Six steps. The output is JSON rather than a web page, because the page itself is lesson 10 and the query is the subject here.</p>
+            <h3>1. Put some rows in the table</h3>
+<p>You cannot see an N+1 with two rows. Create forty users and give some of them an inviter, so the relation has something to load.</p>
+<p>A <a href="../concepts/factories.html">factory</a> generates fake rows and arrives in lesson 12. Until then, a loop in <a href="../concepts/composer-and-artisan.html">tinker</a> is enough.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; $first = App\Models\User::query()-&gt;first();
+&gt;&gt;&gt; for ($i = 1; $i &lt;= 40; $i++) {
+...     App\Models\User::create([
+...         'name' =&gt; 'User ' . $i,
+...         'email' =&gt; 'user' . $i . '@example.com',
+...         'password' =&gt; 'secret',
+...         'invited_by_id' =&gt; $i % 2 === 0 ? $first-&gt;id : null,
+...     ]);
+... }</code></pre></div>
+            <h3>2. Write the query, then look at what it returns</h3>
+<p>The <a href="../concepts/eloquent-query-builder.html">Eloquent query builder</a> starts at the model and chains conditions. Nothing runs until a method that returns rows, such as <code>get()</code> or <code>first()</code>.</p>
+<p><code>get()</code> here returns every row in the table. That is the first mistake, and step 4 removes it.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+use App\Models\User;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/api/users', function () {
+    $users = User::query()
+        -&gt;latest('id')
+        -&gt;get();
+
+    return response()-&gt;json(['data' =&gt; $users]);
+});</code></pre></div>
+            <h3>3. Watch strict mode catch the lazy load</h3>
+<p>Now ask each row for its inviter, inside the same response.</p>
+<p>With strict mode on from lesson 01, this throws instead of working. That exception is the <a href="../concepts/n-plus-one.html">N+1 problem</a> being caught: without strict mode the code would run one extra query for every row in the page, and the page would get slower as the table grew.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::get('/api/users', function () {
+    $users = User::query()
+        -&gt;latest('id')
+        -&gt;get()
+        -&gt;map(fn (User $user): array =&gt; [
+            'id'      =&gt; $user-&gt;id,
+            'name'    =&gt; $user-&gt;name,
+            'inviter' =&gt; $user-&gt;inviter?-&gt;name,   // LazyLoadingViolationException
+        ]);
+
+    return response()-&gt;json(['data' =&gt; $users]);
+});</code></pre></div>
+            <h3>4. Load the relation once for the whole page</h3>
+<p><a href="../concepts/eager-loading.html">Eager loading</a> is <code>with()</code>: Laravel runs one extra query for all the inviters in the page, instead of one per row. Two queries for the list, whether it holds 1 row or 40.</p>
+<p>Name the columns in the eager load. <code>with('inviter:id,name')</code> selects two columns instead of all of them, and <code>id</code> must be in the list or the relation cannot be matched to its parent.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::get('/api/users', function () {
+    $users = User::query()
+        -&gt;select(['id', 'name', 'email', 'invited_by_id', 'created_at'])
+        -&gt;with('inviter:id,name')
+        -&gt;latest('id')
+        -&gt;get()
+        -&gt;map(fn (User $user): array =&gt; [
+            'id'      =&gt; $user-&gt;id,
+            'name'    =&gt; $user-&gt;name,
+            'email'   =&gt; $user-&gt;email,
+            'inviter' =&gt; $user-&gt;inviter?-&gt;name,
+        ]);
+
+    return response()-&gt;json(['data' =&gt; $users]);
+});</code></pre></div>
+            <h3>5. Never return the whole table</h3>
+<p><a href="../concepts/pagination.html">Pagination</a> replaces <code>get()</code> with <code>paginate(15)</code>. Laravel then runs a count query and a limited select, and returns the rows of one page plus the numbers a page control needs.</p>
+<p>An unbounded list is not a style problem. It is a page that works in development and exhausts memory in production, and it grows every day without anyone changing code.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::get('/api/users', function () {
+    $users = User::query()
+        -&gt;select(['id', 'name', 'email', 'invited_by_id', 'created_at'])
+        -&gt;with('inviter:id,name')
+        -&gt;latest('id')
+        -&gt;paginate(15);
+
+    return response()-&gt;json($users);
+});</code></pre></div>
+            <h3>6. Prove the query count with a test</h3>
+<p>A <a href="../concepts/query-count-test.html">query count test</a> counts the statements a request runs, twice: once with one row in the table and once with forty. If the numbers match, no query is happening per row.</p>
+<p>The test counts only the queries the request makes, so it flushes the log after creating the rows.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserListQueryCountTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class UserListQueryCountTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_query_count_is_the_same_for_one_row_and_forty_rows(): void
+    {
+        $withOneRow = $this-&gt;queriesFor(1);
+        $withFortyRows = $this-&gt;queriesFor(40);
+
+        $this-&gt;assertSame(
+            $withOneRow,
+            $withFortyRows,
+            "Query count grew with row count: {$withOneRow} then {$withFortyRows}."
+        );
+    }
+
+    private function queriesFor(int $rows): int
+    {
+        User::query()-&gt;forceDelete();
+
+        for ($i = 1; $i &lt;= $rows; $i++) {
+            User::create([
+                'name'     =&gt; 'User ' . $i,
+                'email'    =&gt; 'user' . $i . '@example.com',
+                'password' =&gt; 'secret',
+            ]);
+        }
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this-&gt;get('/api/users')-&gt;assertOk();
+
+        $count = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        return $count;
+    }
+}</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. Paste the output of the test run, not a description of it.</p>
+            <h3>1. The endpoint answers with a page of rows</h3>
+<p>Start the server and read the response as JSON.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve
+curl -s "http://127.0.0.1:8000/api/users?page=1" | head -40</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A <code>data</code> array with 15 objects, plus <code>current_page</code>, <code>last_page</code>, <code>per_page</code> and <code>total</code>.</p>
+            </div>
+            <h3>2. Page two is different rows</h3>
+<p>Pagination that returns the same rows twice is pagination that is not applied.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/api/users?page=2" | head -20</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Different ids from page 1, and <code>current_page</code> is 2.</p>
+            </div>
+            <h3>3. The query count does not grow with rows</h3>
+<p>This is the check the whole lesson exists for. It must pass with the exact same number for both passes.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test --filter=UserListQueryCountTest</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>One passing test, with no assertion message about a growing count.</p>
+            </div>
+            <h3>4. The lazy load still fails loudly</h3>
+<p>Remove <code>-&gt;with('inviter:id,name')</code> and run the endpoint again. It must throw, not quietly run forty extra queries.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/api/users?page=1"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>An error naming <code>Attempted to lazy load [inviter]</code>. Put the <code>with()</code> back afterwards.</p>
+            </div>
+            <h3>5. The query is readable in the log</h3>
+<p>Read what actually ran. The <a href="../concepts/query-log.html">query log</a> is the fastest way to answer "how many queries did that page run".</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; DB::listen(fn ($q) =&gt; dump($q-&gt;sql, $q-&gt;bindings));
+&gt;&gt;&gt; App\Models\User::query()-&gt;with('inviter:id,name')-&gt;latest('id')-&gt;paginate(15);</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Three statements: a <code>count(*)</code>, a <code>select ... limit 15</code>, and one <code>select ... where id in (...)</code> for the inviters.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>No <code>get()</code> on a table without a limit.</li>
+                <li>Every relation the response reads is eager loaded, with named columns.</li>
+                <li>The eager load includes the foreign key column it joins on.</li>
+                <li>The query count test compares two row counts rather than asserting a magic number.</li>
+                <li>The <code>select()</code> list names every column the response reads, so strict mode has nothing to catch.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 04 gives that closure a proper home: explicit routes for each action and a controller that does nothing but hand work on.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

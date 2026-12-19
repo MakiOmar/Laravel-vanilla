@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 08: Rate limiting | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link active" href="08-rate-limiting.html" aria-current="page">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 08</span>
+            <h1>Rate limiting</h1>
+            <p>By the end of this lesson every route that can be abused has a limit, the limits are numbers in a config file rather than in code, and you can prove that the sixth login attempt in a minute is refused.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/middleware.html">Middleware</a>: code that runs around a request, before or after your route</li>
+                <li><a href="../concepts/rate-limiting.html">Rate limiting</a>: a cap on how many requests are allowed in a window</li>
+                <li><a href="../concepts/named-limiters.html">Named limiters</a>: a limit declared once in a provider and used by name on a route</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 07, because the write routes are the ones that need limiting. You will use the <a href="../concepts/service-provider.html">service provider</a> from lesson 01 and the <a href="../concepts/authentication.html">authentication</a> from lesson 06.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>A limit is the difference between a password guess that fails and a password guess that succeeds after ten thousand tries. It also keeps one runaway script from using the database connection that everyone else needs.</p>
+<p>It comes after the write path because limits are only meaningful once the routes exist and are grouped. Applying a limit to a route that is still a placeholder teaches nothing.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Six steps. One custom middleware to see the shape, then the limiter that this course actually needs.</p>
+            <h3>1. See what a middleware is</h3>
+<p><a href="../concepts/middleware.html">Middleware</a> is code that runs around a request: it can inspect the request before your route, change the response after it, or stop the request entirely. The <code>auth</code> middleware from lesson 06 is one: it stops the request when nobody is signed in.</p>
+<p>Write one that adds a header, so the shape is concrete. <code>$next($request)</code> is the call that continues to the next layer, and forgetting it is the classic bug.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:middleware AddResponseTimeHeader</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Middleware/AddResponseTimeHeader.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class AddResponseTimeHeader
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $startedAt = microtime(true);
+
+        $response = $next($request);
+
+        $response-&gt;headers-&gt;set(
+            'X-Response-Time',
+            sprintf('%.1fms', (microtime(true) - $startedAt) * 1000)
+        );
+
+        return $response;
+    }
+}</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>bootstrap/app.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">-&gt;withMiddleware(function (Middleware $middleware): void {
+    $middleware-&gt;web(append: [
+        \App\Http\Middleware\AddResponseTimeHeader::class,
+    ]);
+})</code></pre></div>
+            <h3>2. Put the limits in config</h3>
+<p>The numbers belong in <code>config/http-rate-limits.php</code>, read from <code>.env</code> with defaults. Lesson 01 created this file with one key; complete it now.</p>
+<p>Application code reads it with <code>config()</code>, never <code>env()</code>, for the reason from lesson 01: after <code>config:cache</code>, <code>env()</code> returns null and the limit becomes zero.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>config/http-rate-limits.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+return [
+    'auth_per_minute'        =&gt; (int) env('RATE_LIMIT_AUTH_PER_MINUTE', 5),
+    'bulk_action_per_minute' =&gt; (int) env('RATE_LIMIT_BULK_ACTION_PER_MINUTE', 10),
+    'admin_write_per_minute' =&gt; (int) env('RATE_LIMIT_ADMIN_WRITE_PER_MINUTE', 60),
+    'public_read_per_minute' =&gt; (int) env('RATE_LIMIT_PUBLIC_READ_PER_MINUTE', 120),
+];</code></pre></div>
+            <h3>3. Declare the limiters once</h3>
+<p>A <a href="../concepts/named-limiters.html">named limiter</a> is a limit declared in the service provider and referred to by name on a route. Declaring it once means every route that uses <code>throttle:auth</code> shares one definition and one counter.</p>
+<p><code>by()</code> decides what the counter counts. For login it is the email plus the IP, so one attacker cannot lock out an account by hammering it from one address, and cannot spread guesses across addresses for one account.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Providers/AppServiceProvider.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+
+public function boot(): void
+{
+    Model::shouldBeStrict(! $this-&gt;app-&gt;isProduction());
+
+    $this-&gt;configureRateLimiting();
+}
+
+private function configureRateLimiting(): void
+{
+    RateLimiter::for('auth', function (Request $request): Limit {
+        $maxAttempts = (int) config('http-rate-limits.auth_per_minute', 5);
+        $email = strtolower(substr((string) $request-&gt;input('email', ''), 0, 190));
+
+        return Limit::perMinute($maxAttempts)-&gt;by($email . '|' . $request-&gt;ip());
+    });
+
+    RateLimiter::for('admin-write', function (Request $request): Limit {
+        $maxAttempts = (int) config('http-rate-limits.admin_write_per_minute', 60);
+
+        return Limit::perMinute($maxAttempts)-&gt;by(
+            ($request-&gt;user()?-&gt;getAuthIdentifier() ?? 'guest') . '|' . $request-&gt;ip()
+        );
+    });
+
+    RateLimiter::for('bulk-actions', function (Request $request): Limit {
+        $maxAttempts = (int) config('http-rate-limits.bulk_action_per_minute', 10);
+
+        return Limit::perMinute($maxAttempts)-&gt;by(
+            ($request-&gt;user()?-&gt;getAuthIdentifier() ?? 'guest') . '|' . $request-&gt;ip()
+        );
+    });
+}</code></pre></div>
+            <h3>4. Apply the limiters to the routes that need them</h3>
+<p><code>throttle:auth</code> goes on the login post. <code>throttle:admin-write</code> goes on the three write routes. <code>throttle:bulk-actions</code> goes on the bulk route, because it is the one that can delete five hundred rows in one request.</p>
+<p>Reading and deleting have different costs, so they get different limits. One number for the whole group would either be too tight for reads or too loose for bulk deletes.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::post('/login', [LoginController::class, 'store'])
+    -&gt;middleware(['guest', 'throttle:auth']);
+
+Route::middleware('auth')
+    -&gt;prefix('dashboard')
+    -&gt;name('dashboard.')
+    -&gt;group(function (): void {
+        Route::get('/users', [UserController::class, 'index'])-&gt;name('users.index');
+        Route::get('/users/create', [UserController::class, 'create'])-&gt;name('users.create');
+
+        Route::middleware('throttle:admin-write')-&gt;group(function (): void {
+            Route::post('/users', [UserController::class, 'store'])-&gt;name('users.store');
+            Route::put('/users/{user}', [UserController::class, 'update'])-&gt;name('users.update');
+            Route::delete('/users/{user}', [UserController::class, 'destroy'])-&gt;name('users.destroy');
+        });
+
+        Route::post('/users/bulk-destroy', [UserController::class, 'bulkDestroy'])
+            -&gt;middleware('throttle:bulk-actions')
+            -&gt;name('users.bulk-destroy');
+    });</code></pre></div>
+            <h3>5. Know what a refusal looks like</h3>
+<p><a href="../concepts/rate-limiting.html">Rate limiting</a> answers <code>429 Too Many Requests</code> and sets <code>Retry-After</code> to the number of seconds until the window resets.</p>
+<p>The counter lives in the cache, so it survives between requests but resets when the cache is cleared. That also means a cache shared between servers shares the counter.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">for i in $(seq 1 7); do
+  curl -s -o /dev/null -w "%{http_code} " -X POST "http://127.0.0.1:8000/login" \
+    -H "Content-Type: application/json" -H "Accept: application/json" \
+    -d '{"email":"x@example.com","password":"wrong"}'
+done
+echo</code></pre></div>
+            <h3>6. Write the tests</h3>
+<p>Two tests: login is refused on the sixth attempt, and a write is refused once the write limit is reached. Both need the cache cleared first, or a previous test's counter carries over.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/RateLimitTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Tests\TestCase;
+
+class RateLimitTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Cache::flush();
+        $this-&gt;seed(RoleSeeder::class);
+    }
+
+    public function test_login_is_refused_after_the_configured_number_of_attempts(): void
+    {
+        $limit = (int) config('http-rate-limits.auth_per_minute');
+
+        for ($attempt = 1; $attempt &lt;= $limit; $attempt++) {
+            $this-&gt;postJson('/login', [
+                'email'    =&gt; 'x@example.com',
+                'password' =&gt; 'wrong',
+            ])-&gt;assertStatus(422);
+        }
+
+        $this-&gt;postJson('/login', [
+            'email'    =&gt; 'x@example.com',
+            'password' =&gt; 'wrong',
+        ])-&gt;assertStatus(429);
+    }
+
+    public function test_bulk_actions_are_limited_separately_from_writes(): void
+    {
+        $admin = User::create(['name' =&gt; 'Admin', 'email' =&gt; 'admin@example.com', 'password' =&gt; 'secret']);
+        $admin-&gt;assignRole('super-admin');
+
+        $limit = (int) config('http-rate-limits.bulk_action_per_minute');
+
+        for ($attempt = 1; $attempt &lt;= $limit; $attempt++) {
+            $this-&gt;actingAs($admin)
+                -&gt;postJson('/dashboard/users/bulk-destroy', ['ids' =&gt; [$admin-&gt;id]])
+                -&gt;assertStatus(302);
+        }
+
+        $this-&gt;actingAs($admin)
+            -&gt;postJson('/dashboard/users/bulk-destroy', ['ids' =&gt; [$admin-&gt;id]])
+            -&gt;assertStatus(429);
+    }
+}</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. The first one is the whole point of the lesson and takes ten seconds.</p>
+            <h3>1. The sixth login attempt is refused</h3>
+<p>Five wrong passwords are a 422. The sixth is a 429.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">for i in $(seq 1 6); do
+  curl -s -o /dev/null -w "%{http_code} " -X POST "http://127.0.0.1:8000/login" \
+    -H "Content-Type: application/json" -H "Accept: application/json" \
+    -d '{"email":"x@example.com","password":"wrong"}'
+done
+echo</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>422 422 422 422 422 429</code>.</p>
+            </div>
+            <h3>2. The refusal says when to come back</h3>
+<p>A client that is told to wait can wait. A client that is told nothing retries.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -D - -o /dev/null -X POST "http://127.0.0.1:8000/login" \
+  -H "Content-Type: application/json" -H "Accept: application/json" \
+  -d '{"email":"x@example.com","password":"wrong"}' | grep -i retry-after</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A <code>Retry-After</code> header with a number of seconds.</p>
+            </div>
+            <h3>3. The limits come from config</h3>
+<p>Change the value in <code>.env</code> and the behaviour changes without touching code. This is the check that proves the limiter is not reading <code>env()</code> directly, which would return null after <code>config:cache</code>.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash"># .env
+RATE_LIMIT_AUTH_PER_MINUTE=2
+
+php artisan config:cache
+# now the third attempt is the refused one
+php artisan config:clear</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>422 422 429</code>.</p>
+            </div>
+            <h3>4. The middleware is on the routes</h3>
+<p>Read the route table with the middleware column.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan route:list --path=dashboard -v</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>throttle:admin-write</code> on the three write routes and <code>throttle:bulk-actions</code> on the bulk route.</p>
+            </div>
+            <h3>5. The custom middleware ran</h3>
+<p>The header from step 1 is the proof that <code>handle()</code> wrapped the request.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -D - -o /dev/null "http://127.0.0.1:8000/login" | grep -i x-response-time</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>An <code>X-Response-Time</code> header in milliseconds.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>Every number is read with <code>config()</code>, with a default.</li>
+                <li>Limiters are declared in the provider, not inline on a route.</li>
+                <li><code>by()</code> uses the right key for the route: email plus IP for login, user plus IP for writes.</li>
+                <li>Reads are not limited by the write limiter.</li>
+                <li>The tests flush the cache first.</li>
+                <li>The custom middleware calls <code>$next($request)</code>.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 09 stores a computed answer, names it so it can be found again, and makes sure the dashboard is never cached and never indexed.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 06: Authorization | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link active" href="06-authorization.html" aria-current="page">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 06</span>
+            <h1>Authorization</h1>
+            <p>By the end of this lesson the dashboard is closed to guests, signed-in users are checked against a role, every action asks a policy whether this person may do it, and a user cannot delete their own account.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/authentication.html">Authentication</a>: proving who the person making the request is</li>
+                <li><a href="../concepts/authorization.html">Authorization</a>: deciding what a known user is allowed to do</li>
+                <li><a href="../concepts/policies.html">Policies</a>: one class per model that holds the rules for that model</li>
+                <li><a href="../concepts/gates.html">Gates</a>: a permission check defined as a closure, for something that is not one row</li>
+                <li><a href="../concepts/rbac.html">RBAC</a>: roles and permissions stored as data, instead of names in code</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 05, because the form requests have an <code>authorize()</code> that is still returning <code>true</code>, and this lesson fills it. You will use the <a href="../concepts/form-requests.html">form requests</a> from lesson 05 and the <a href="../concepts/controllers.html">controller</a> from lesson 04.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Validation decides whether data is well formed. It says nothing about whether the person sending it is allowed to. Without this lesson, anyone who finds the URL can create, edit and delete users, and every rule from lesson 05 is being applied to the wrong question.</p>
+<p>It comes after validation because a policy that runs on unvalidated input has to defend against malformed values as well as permissions, and those are two jobs.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Eight steps. Authentication first, because a permission check needs someone to check.</p>
+            <h3>1. Separate the two questions</h3>
+<p><a href="../concepts/authentication.html">Authentication</a> answers who you are. <a href="../concepts/authorization.html">Authorization</a> answers what you may do. A signed-in user is not an allowed user, and a login form is not a permission system.</p>
+<p>The application needs both, in that order, and the order is enforced by middleware and policies rather than by a condition at the top of a controller.</p>
+            <h3>2. Add a login route that starts a session</h3>
+<p>Laravel keeps a signed-in user in the session. <code>Auth::attempt()</code> checks the email and the hashed password, and on success marks the session as belonging to that user.</p>
+<p>The password is never compared by hand. The model's <code>hashed</code> cast from lesson 02 hashes what you store, and <code>attempt()</code> hashes what was typed and compares the hashes.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">use App\Http\Controllers\Auth\LoginController;
+
+Route::get('/login', [LoginController::class, 'create'])-&gt;name('login')-&gt;middleware('guest');
+Route::post('/login', [LoginController::class, 'store'])-&gt;middleware('guest');
+Route::post('/logout', [LoginController::class, 'destroy'])-&gt;name('logout')-&gt;middleware('auth');</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Auth/LoginController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class LoginController extends Controller
+{
+    public function create(): View
+    {
+        return view('auth.login');
+    }
+
+    public function store(LoginRequest $request): RedirectResponse
+    {
+        $credentials = $request-&gt;safe()-&gt;only(['email', 'password']);
+
+        if (! Auth::attempt($credentials, $request-&gt;boolean('remember'))) {
+            throw ValidationException::withMessages([
+                'email' =&gt; __('These credentials do not match our records.'),
+            ]);
+        }
+
+        $request-&gt;session()-&gt;regenerate();
+
+        return redirect()-&gt;intended(route('dashboard.users.index'));
+    }
+
+    public function destroy(Request $request): RedirectResponse
+    {
+        Auth::logout();
+        $request-&gt;session()-&gt;invalidate();
+        $request-&gt;session()-&gt;regenerateToken();
+
+        return redirect()-&gt;route('login');
+    }
+}</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Requests/Auth/LoginRequest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Auth;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class LoginRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /** @return array&lt;string, list&lt;string&gt;&gt; */
+    public function rules(): array
+    {
+        return [
+            'email'    =&gt; ['required', 'string', 'email'],
+            'password' =&gt; ['required', 'string'],
+            'remember' =&gt; ['nullable', 'boolean'],
+        ];
+    }
+}</code></pre></div>
+            <h3>3. Write the login page</h3>
+<p>This is the one page this lesson writes. It is a <a href="../concepts/blade.html">Blade</a> template, the template engine this course covers properly in lesson 10, so treat the syntax as something to recognise for now: <code>{{ }}</code> prints a value, <code>@csrf</code> adds the token the form needs, <code>@error</code> shows a field message.</p>
+<p>Without <code>@csrf</code> the post is rejected with 419, which is Laravel refusing a form it did not issue.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/auth/login.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Sign in&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form method="POST" action="{{ route('login') }}"&gt;
+        @csrf
+
+        &lt;label for="email"&gt;Email&lt;/label&gt;
+        &lt;input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus&gt;
+        @error('email')
+            &lt;p role="alert"&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;label for="password"&gt;Password&lt;/label&gt;
+        &lt;input id="password" name="password" type="password" required&gt;
+
+        &lt;label for="remember"&gt;
+            &lt;input id="remember" name="remember" type="checkbox" value="1"&gt;
+            Remember me
+        &lt;/label&gt;
+
+        &lt;button type="submit"&gt;Sign in&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+            <h3>4. Close the dashboard</h3>
+<p>Add the <code>auth</code> middleware to the dashboard group. Every route inside it now requires a signed-in user, and a guest is redirected to the login page in a browser or answered 401 when the request asks for JSON.</p>
+<p>One line on the group is the whole change. That is the point of putting the routes in a group in lesson 04.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">Route::middleware('auth')
+    -&gt;prefix('dashboard')
+    -&gt;name('dashboard.')
+    -&gt;group(function (): void {
+        // the seven routes from lesson 04
+    });</code></pre></div>
+            <h3>5. Install roles and permissions</h3>
+<p><a href="../concepts/rbac.html">RBAC</a> is roles and permissions stored as data: a role is a label like <code>super-admin</code>, a permission is a name like <code>users.delete</code>, and a user has roles, which have permissions.</p>
+<p>The package brings its own tables and its own <code>hasRole()</code> and <code>can()</code> methods. Add the trait to the model, publish the migration and run it.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">composer require spatie/laravel-permission
+php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
+php artisan migrate</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Models/User.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">use Spatie\Permission\Traits\HasRoles;
+
+class User extends Authenticatable
+{
+    use HasFactory;
+    use HasRoles;
+    use SoftDeletes;
+}</code></pre></div>
+            <h3>6. Seed the roles once, as data</h3>
+<p>A seeder is a class that fills the database with starting rows, and it is the right place for roles because they are data, not code. Run it on every environment and the roles exist everywhere.</p>
+<p><code>findOrCreate()</code> makes the seeder safe to run twice.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:seeder RoleSeeder</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>database/seeders/RoleSeeder.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class RoleSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $permissions = ['users.view', 'users.create', 'users.update', 'users.delete'];
+
+        foreach ($permissions as $permission) {
+            Permission::findOrCreate($permission, 'web');
+        }
+
+        Role::findOrCreate('super-admin', 'web')-&gt;syncPermissions($permissions);
+        Role::findOrCreate('staff', 'web')-&gt;syncPermissions(['users.view']);
+    }
+}</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>database/seeders/DatabaseSeeder.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">public function run(): void
+{
+    $this-&gt;call(RoleSeeder::class);
+}</code></pre></div>
+            <h3>7. Write the policy</h3>
+<p>A <a href="../concepts/policies.html">policy</a> is one class per model holding the rules for that model. One method per action, each returning a boolean.</p>
+<p>Laravel finds <code>UserPolicy</code> for the <code>User</code> model by convention. The permission names are the data; the policy is the code that reads them, which is what makes the self-delete rule possible: no permission in the table can express "not on yourself".</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan make:policy UserPolicy --model=User</code></pre></div>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Policies/UserPolicy.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Policies;
+
+use App\Models\User;
+
+class UserPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user-&gt;can('users.view');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user-&gt;can('users.create');
+    }
+
+    public function update(User $user, User $target): bool
+    {
+        return $user-&gt;can('users.update');
+    }
+
+    public function delete(User $user, User $target): bool
+    {
+        if ($user-&gt;is($target)) {
+            return false;
+        }
+
+        return $user-&gt;can('users.delete');
+    }
+
+    public function bulkDelete(User $user): bool
+    {
+        return $user-&gt;can('users.delete');
+    }
+}</code></pre></div>
+            <h3>8. Ask the policy in the controller and in the form requests</h3>
+<p>Two places ask. The controller asks before it reads or writes, with <code>$this-&gt;authorize()</code>. The form request asks in <code>authorize()</code>, before validation even runs.</p>
+<p>Add the <code>AuthorizesRequests</code> trait to the base controller, or <code>$this-&gt;authorize()</code> does not exist.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Http/Controllers/Dashboard/UserController.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+
+class UserController extends Controller
+{
+    use AuthorizesRequests;
+
+    public function index(): JsonResponse
+    {
+        $this-&gt;authorize('viewAny', User::class);
+
+        // query from lesson 03
+    }
+
+    public function destroy(User $user): JsonResponse
+    {
+        $this-&gt;authorize('delete', $user);
+
+        // Filled in lesson 07.
+        return response()-&gt;json(['detail' =&gt; 'destroy() arrives in lesson 07'], 501);
+    }
+}</code></pre></div>
+            <h3>9. Add a gate for an ability with no model</h3>
+<p>A <a href="../concepts/gates.html">gate</a> is a closure-based ability for something that is not one row: viewing the audit log, managing settings, exporting the table.</p>
+<p>Declare it once in the service provider from lesson 01, then ask <code>Gate::allows()</code> or use the <code>can:</code> middleware.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>app/Providers/AppServiceProvider.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+
+public function boot(): void
+{
+    Model::shouldBeStrict(! $this-&gt;app-&gt;isProduction());
+
+    Gate::define('view-audit-log', function (User $user): bool {
+        return $user-&gt;hasRole('super-admin');
+    });
+}</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Six checks. Two of them need a signed-in user, and the tests do that with <code>actingAs()</code>, which is how Laravel signs a user in without a browser.</p>
+            <h3>1. A guest cannot read the list</h3>
+<p>Ask for JSON so the answer is a status code rather than a redirect.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s -o /dev/null -w "%{http_code}\n" -H "Accept: application/json" \
+  "http://127.0.0.1:8000/dashboard/users"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>401</code>. Without the header, the same URL returns <code>302</code> to <code>/login</code>.</p>
+            </div>
+            <h3>2. The login page renders and rejects a bad password</h3>
+<p>Open <code>/login</code> in a browser and submit a wrong password.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The form shows the message "These credentials do not match our records" against the email field, and the URL stays on <code>/login</code>.</p>
+            </div>
+            <h3>3. A staff user can read but not delete</h3>
+<p>The policy is the only thing that differs between these two calls.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserPolicyTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class UserPolicyTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this-&gt;seed(RoleSeeder::class);
+    }
+
+    public function test_staff_can_read_the_list(): void
+    {
+        $staff = $this-&gt;userWithRole('staff');
+
+        $this-&gt;actingAs($staff)-&gt;getJson('/dashboard/users')-&gt;assertOk();
+    }
+
+    public function test_staff_cannot_delete_a_user(): void
+    {
+        $staff = $this-&gt;userWithRole('staff');
+        $target = $this-&gt;userWithRole('staff');
+
+        $this-&gt;actingAs($staff)
+            -&gt;deleteJson("/dashboard/users/{$target-&gt;id}")
+            -&gt;assertForbidden();
+    }
+
+    public function test_nobody_can_delete_themselves(): void
+    {
+        $admin = $this-&gt;userWithRole('super-admin');
+
+        $this-&gt;actingAs($admin)
+            -&gt;deleteJson("/dashboard/users/{$admin-&gt;id}")
+            -&gt;assertForbidden();
+    }
+
+    private function userWithRole(string $role): User
+    {
+        $user = User::create([
+            'name'     =&gt; ucfirst($role) . ' ' . fake()-&gt;unique()-&gt;numberBetween(1, 9999),
+            'email'    =&gt; fake()-&gt;unique()-&gt;safeEmail(),
+            'password' =&gt; 'secret',
+        ]);
+
+        $user-&gt;assignRole($role);
+
+        return $user;
+    }
+}</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Three passing tests: 200, 403, 403.</p>
+            </div>
+            <h3>4. The gate answers per role</h3>
+<p>Ask the gate directly, without a route in between.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; $admin = App\Models\User::query()-&gt;first();
+&gt;&gt;&gt; $admin-&gt;assignRole('super-admin');
+&gt;&gt;&gt; Gate::forUser($admin)-&gt;allows('view-audit-log');   // true</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>true</code> for a super-admin and <code>false</code> for a staff user.</p>
+            </div>
+            <h3>5. The form request refuses before validating</h3>
+<p>A staff user posting to <code>store</code> gets 403, not 422, because <code>authorize()</code> runs first.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test --filter=UserPolicyTest</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The tests pass, and no 422 appears where a 403 is expected.</p>
+            </div>
+            <h3>6. Nothing is allowed by accident</h3>
+<p>Remove the role from a user and confirm the list returns 403. A policy that returns true for everyone passes every test above except this one.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan tinker
+&gt;&gt;&gt; $u = App\Models\User::query()-&gt;latest('id')-&gt;first();
+&gt;&gt;&gt; $u-&gt;syncRoles([]);
+&gt;&gt;&gt; Gate::forUser($u)-&gt;allows('users.view');   // false</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p><code>false</code>.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>The <code>auth</code> middleware is on the whole dashboard group, not on individual routes.</li>
+                <li>Every controller action authorizes before it reads or writes.</li>
+                <li>Every form request has a real <code>authorize()</code>, with no <code>return true;</code> left behind.</li>
+                <li>The self-delete rule lives in the policy, not in a controller condition.</li>
+                <li>Permission names match the ones the seeder creates.</li>
+                <li>A gate is used only for an ability with no model behind it.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 07 moves the writes out of the controller into actions, wraps them in a transaction, and sends the welcome notification from a queued job.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

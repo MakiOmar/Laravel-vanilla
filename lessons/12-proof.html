@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 12: Proof | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link" href="11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link active" href="12-proof.html" aria-current="page">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 12</span>
+            <h1>Proof</h1>
+            <p>By the end of this lesson the application has a test suite that proves each route, each rule and the query count, a factory that generates the data those tests need, and a query log you can read when a page is slower than it should be.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/feature-tests.html">Feature tests</a>: a test that makes a request and checks the response</li>
+                <li><a href="../concepts/assertions.html">Assertions</a>: the checks that decide whether a test passes</li>
+                <li><a href="../concepts/factories.html">Factories</a>: a class that generates valid records for tests</li>
+                <li><a href="../concepts/query-log.html">Query log</a>: the record of the SQL a request actually ran</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Every lesson before this one, because this lesson tests what they built. You will use the <a href="../concepts/query-count-test.html">query count test</a> from lesson 03 and the <a href="../concepts/policies.html">policy</a> from lesson 06.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Every lesson so far had its own proof, run by hand. This lesson turns those proofs into a suite that runs in one command, so a change that breaks lesson 03 fails in lesson 12 instead of in production.</p>
+<p>It comes last because a test needs something to test. Writing tests before the rules exist produces tests that assert whatever the code happened to do.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Six steps. Factories first, because every test after them gets shorter.</p>
+            <h3>1. Write the factory</h3>
+<p>A <a href="../concepts/factories.html">factory</a> generates valid records. <code>definition()</code> returns the default attributes, and a state method returns a variant: an administrator, an unverified user.</p>
+<p>States are why a factory beats a loop of <code>create()</code> calls. <code>User::factory()-&gt;superAdmin()-&gt;create()</code> says what the test needs in one line, and the role assignment lives in the factory instead of in twelve tests.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>database/factories/UserFactory.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Database\Factories;
+
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/** @extends Factory&lt;User&gt; */
+class UserFactory extends Factory
+{
+    protected $model = User::class;
+
+    /** @return array&lt;string, mixed&gt; */
+    public function definition(): array
+    {
+        return [
+            'name'              =&gt; fake()-&gt;name(),
+            'email'             =&gt; fake()-&gt;unique()-&gt;safeEmail(),
+            'email_verified_at' =&gt; now(),
+            'password'          =&gt; 'password',
+            'invited_by_id'     =&gt; null,
+        ];
+    }
+
+    public function superAdmin(): static
+    {
+        return $this-&gt;afterCreating(function (User $user): void {
+            $user-&gt;assignRole('super-admin');
+        });
+    }
+
+    public function staff(): static
+    {
+        return $this-&gt;afterCreating(function (User $user): void {
+            $user-&gt;assignRole('staff');
+        });
+    }
+
+    public function unverified(): static
+    {
+        return $this-&gt;state(fn (array $attributes): array =&gt; [
+            'email_verified_at' =&gt; null,
+        ]);
+    }
+}</code></pre></div>
+            <h3>2. Write a feature test</h3>
+<p>A <a href="../concepts/feature-tests.html">feature test</a> makes a request and asserts the response. <code>RefreshDatabase</code> gives every test a clean schema, and <code>actingAs()</code> signs a user in without a browser.</p>
+<p>One test, one behaviour. The name says what is being proved, so a failure reads as a sentence.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserListPageTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class UserListPageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this-&gt;seed(RoleSeeder::class);
+    }
+
+    public function test_the_list_shows_fifteen_rows_per_page(): void
+    {
+        $admin = User::factory()-&gt;superAdmin()-&gt;create();
+        User::factory()-&gt;count(20)-&gt;create();
+
+        $this-&gt;actingAs($admin)
+            -&gt;get('/dashboard/users')
+            -&gt;assertOk()
+            -&gt;assertSee('Users')
+            -&gt;assertSee('?page=2', false);
+    }
+
+    public function test_a_guest_is_redirected_to_the_login_page(): void
+    {
+        $this-&gt;get('/dashboard/users')-&gt;assertRedirect('/login');
+    }
+
+    public function test_a_staff_user_cannot_delete(): void
+    {
+        $staff = User::factory()-&gt;staff()-&gt;create();
+        $target = User::factory()-&gt;create();
+
+        $this-&gt;actingAs($staff)
+            -&gt;delete("/dashboard/users/{$target-&gt;id}")
+            -&gt;assertForbidden();
+    }
+}</code></pre></div>
+            <h3>3. Learn the assertions that carry the weight</h3>
+<p><a href="../concepts/assertions.html">Assertions</a> are the vocabulary of the suite. A test that only asserts a status code proves that a page loaded, not that it is right.</p>
+<p><code>assertOk()</code> for 200, <code>assertForbidden()</code> for 403, <code>assertRedirect()</code> for a redirect. <code>assertSee()</code> and <code>assertSeeText()</code> for content. <code>assertDatabaseHas()</code>, <code>assertSoftDeleted()</code> and <code>assertDatabaseMissing()</code> for what was written.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserWriteTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">    public function test_creating_a_user_writes_the_row_and_redirects(): void
+    {
+        $admin = User::factory()-&gt;superAdmin()-&gt;create();
+
+        $this-&gt;actingAs($admin)
+            -&gt;post('/dashboard/users', [
+                'name'                  =&gt; 'Ada Lovelace',
+                'email'                 =&gt; 'ada@example.com',
+                'password'              =&gt; 'longpassword1',
+                'password_confirmation' =&gt; 'longpassword1',
+            ])
+            -&gt;assertRedirect('/dashboard/users')
+            -&gt;assertSessionHas('status');
+
+        $this-&gt;assertDatabaseHas('users', [
+            'name'  =&gt; 'Ada Lovelace',
+            'email' =&gt; 'ada@example.com',
+        ]);
+    }
+
+    public function test_deleting_a_user_soft_deletes_the_row(): void
+    {
+        $admin = User::factory()-&gt;superAdmin()-&gt;create();
+        $target = User::factory()-&gt;create();
+
+        $this-&gt;actingAs($admin)
+            -&gt;delete("/dashboard/users/{$target-&gt;id}")
+            -&gt;assertRedirect('/dashboard/users');
+
+        $this-&gt;assertSoftDeleted('users', ['id' =&gt; $target-&gt;id]);
+        $this-&gt;assertDatabaseMissing('model_has_roles', ['model_id' =&gt; $target-&gt;id]);
+    }</code></pre></div>
+            <h3>4. Rewrite the query count test with factories and a warm-up</h3>
+<p>The lesson 03 test compared one row against forty. With policies in place it needs one extra step: warm the route once before measuring.</p>
+<p>The first request loads the permission tables into the cache, so it runs more queries than the second. Measuring a cold request against a warm one compares the cache, not the code. One warm-up request in <code>setUp()</code> removes that difference, which is the note in the reference section on query count invariance.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserListQueryCountTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class UserListQueryCountTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this-&gt;seed(RoleSeeder::class);
+
+        $this-&gt;admin = User::factory()-&gt;superAdmin()-&gt;create();
+
+        // Warm the permission cache so both measurements start equal.
+        $this-&gt;actingAs($this-&gt;admin)-&gt;get('/dashboard/users')-&gt;assertOk();
+    }
+
+    public function test_query_count_is_the_same_for_one_row_and_forty_rows(): void
+    {
+        $withOneRow = $this-&gt;queriesFor(1);
+        $withFortyRows = $this-&gt;queriesFor(40);
+
+        $this-&gt;assertSame(
+            $withOneRow,
+            $withFortyRows,
+            "Query count grew with row count: {$withOneRow} then {$withFortyRows}."
+        );
+    }
+
+    private function queriesFor(int $rows): int
+    {
+        User::query()-&gt;forceDelete();
+
+        User::factory()-&gt;count($rows)-&gt;create();
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this-&gt;actingAs($this-&gt;admin)-&gt;get('/dashboard/users')-&gt;assertOk();
+
+        $count = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        return $count;
+    }
+}</code></pre></div>
+            <h3>5. Read the query log when a page is slow</h3>
+<p>The <a href="../concepts/query-log.html">query log</a> records the SQL a request ran. It answers the only useful question: what did this page actually do?</p>
+<p><code>DB::listen()</code> is the version that does not hold every statement in memory, so it works on a page with hundreds of queries.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>routes/web.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">if (app()-&gt;isLocal()) {
+    DB::listen(function ($query): void {
+        logger()-&gt;debug($query-&gt;sql, ['bindings' =&gt; $query-&gt;bindings, 'ms' =&gt; $query-&gt;time]);
+    });
+}</code></pre></div>
+            <h3>6. Run the suite</h3>
+<p>One command runs everything. <code>--filter</code> runs one test, and a failing test prints the line that failed.</p>
+<p>Run the suite before you send a lesson back. A lesson that passes its own proof and breaks an earlier one is not finished.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test
+php artisan test --filter=UserListQueryCountTest</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. The second one is the only proof that the tests can fail, which is the property that makes a suite worth having.</p>
+            <h3>1. The whole suite passes</h3>
+<p>Every test, in one run, with no skipped tests.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A green summary with a count of tests and assertions, and zero failures.</p>
+            </div>
+            <h3>2. A broken eager load fails the suite</h3>
+<p>Remove <code>-&gt;with('inviter:id,name')</code> from <code>index()</code> and run the query count test. It must fail, with a message about a growing count or a lazy loading violation.</p>
+<p>Put it back. A test that cannot fail is a comment.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test --filter=UserListQueryCountTest</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A failure naming the two counts, or the lazy loading exception.</p>
+            </div>
+            <h3>3. Every route has a test</h3>
+<p>Read the route list and tick each one off against the suite.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan route:list --path=dashboard</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A test for the list, the create form, the store, the edit form, the update, the delete and the bulk delete, plus one for a guest and one for a staff user.</p>
+            </div>
+            <h3>4. The query log shows three statements</h3>
+<p>Read what the list page runs, on a real request.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">tail -n 20 storage/logs/laravel.log | grep -i "select\|count"</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A <code>count(*)</code>, a <code>select ... limit 15</code>, and one <code>select ... where id in (...)</code> for the inviters.</p>
+            </div>
+            <h3>5. A deliberate failure names the line</h3>
+<p>Change an assertion to something false and read the output. The failure should name the test and the line, not just the file.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan test --filter=test_a_staff_user_cannot_delete</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A failure with the expected and actual status, and the line in the test.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>Every route has at least one test, including the guest and the forbidden case.</li>
+                <li>Tests assert what was written, not only the status code.</li>
+                <li>Factories carry the states, so no test assigns a role by hand.</li>
+                <li>The query count test warms the route before measuring.</li>
+                <li>No test depends on another test's data.</li>
+                <li>The suite passes before the lesson is sent back.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>That is the course. The reference section on this site holds the fourteen topics the lessons were built from, and the rules file in the repository is the sheet every future change is graded against.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

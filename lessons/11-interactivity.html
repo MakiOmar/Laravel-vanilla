@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 11: Interactivity | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="05-validation.html">05. Validation</a>
+            <a class="nav-link" href="06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="10-ui.html">10. The UI</a>
+            <a class="nav-link active" href="11-interactivity.html" aria-current="page">11. Interactivity</a>
+            <a class="nav-link" href="12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="../concepts/php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="../concepts/composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="../concepts/project-structure.html">Project structure</a>
+            <a class="nav-link" href="../concepts/strict-types.html">strict_types</a>
+            <a class="nav-link" href="../concepts/strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="../concepts/service-provider.html">Service provider</a>
+            <a class="nav-link" href="../concepts/environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="../concepts/migrations.html">Migrations</a>
+            <a class="nav-link" href="../concepts/eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="../concepts/indexes.html">Indexes</a>
+            <a class="nav-link" href="../concepts/foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="../concepts/soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="../concepts/eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="../concepts/n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="../concepts/eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="../concepts/pagination.html">Pagination</a>
+            <a class="nav-link" href="../concepts/query-count-test.html">Query count test</a>
+            <a class="nav-link" href="../concepts/routing.html">Routing</a>
+            <a class="nav-link" href="../concepts/controllers.html">Controllers</a>
+            <a class="nav-link" href="../concepts/resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="../concepts/route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="../concepts/http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="../concepts/form-requests.html">Form requests</a>
+            <a class="nav-link" href="../concepts/validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="../concepts/prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="../concepts/authentication.html">Authentication</a>
+            <a class="nav-link" href="../concepts/authorization.html">Authorization</a>
+            <a class="nav-link" href="../concepts/policies.html">Policies</a>
+            <a class="nav-link" href="../concepts/gates.html">Gates</a>
+            <a class="nav-link" href="../concepts/rbac.html">RBAC</a>
+            <a class="nav-link" href="../concepts/actions.html">Actions</a>
+            <a class="nav-link" href="../concepts/database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="../concepts/queues.html">Queues</a>
+            <a class="nav-link" href="../concepts/jobs.html">Jobs</a>
+            <a class="nav-link" href="../concepts/events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="../concepts/middleware.html">Middleware</a>
+            <a class="nav-link" href="../concepts/rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="../concepts/named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="../concepts/caching.html">Caching</a>
+            <a class="nav-link" href="../concepts/cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="../concepts/cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="../concepts/http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="../concepts/noindex.html">noindex</a>
+            <a class="nav-link" href="../concepts/blade.html">Blade</a>
+            <a class="nav-link" href="../concepts/blade-components.html">Blade components</a>
+            <a class="nav-link" href="../concepts/component-props.html">Component props</a>
+            <a class="nav-link" href="../concepts/layouts.html">Layouts</a>
+            <a class="nav-link" href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="../concepts/progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link" href="../concepts/feature-tests.html">Feature tests</a>
+            <a class="nav-link" href="../concepts/assertions.html">Assertions</a>
+            <a class="nav-link" href="../concepts/factories.html">Factories</a>
+            <a class="nav-link" href="../concepts/query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Lesson 11</span>
+            <h1>Interactivity</h1>
+            <p>By the end of this lesson the list page can select rows, show a count, ask for confirmation and delete the selected users without a reload, and every one of those things still works with JavaScript switched off.</p>
+        </header>
+        <section id="new-concepts">
+            <div class="callout">
+                <div class="callout-title">New concepts in this lesson</div>
+                <ul>
+                <li><a href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a>: where scripts live, and how they reach the page</li>
+                <li><a href="../concepts/progressive-enhancement.html">Progressive enhancement</a>: the page works first, and the script makes it better</li>
+                </ul>
+            </div>
+        </section>
+        <section id="before">
+            <h2>Before you start</h2>
+<p>Lesson 10, because the table and the layout are what the script attaches to. You will use the <a href="../concepts/blade-components.html">Blade components</a> from lesson 10 and the <a href="../concepts/http-verbs.html">delete route</a> from lesson 04.</p>
+        </section>
+        <section id="why">
+            <h2>Why this lesson comes first</h2>
+<p>Interactivity is the last layer because it is the only one that can be skipped without breaking the application. If the page only works when the script loads, the feature is broken for a slow connection, a blocked script and a crawler.</p>
+<p>It comes after the UI for a mechanical reason too: the script needs the markup it attaches to, and the markup needs the layout and the components from lesson 10.</p>
+        </section>
+        <section id="build">
+            <h2>Build</h2>
+<p>Five steps. The first one decides whether the rest is worth writing.</p>
+            <h3>1. Decide what the script is allowed to be responsible for</h3>
+<p><a href="../concepts/progressive-enhancement.html">Progressive enhancement</a> means the page is complete before the script loads, and the script makes it faster or nicer.</p>
+<p>In this lesson the page already works: the list renders, the create form posts, the single delete posts. The script adds selection, a count, a confirmation dialog and a request that does not reload. If the script never arrives, nothing is missing except the convenience.</p>
+<p>The rule that follows: no form is replaced by a fetch call, and no link is replaced by a click handler. The script calls the same routes the forms call.</p>
+            <h3>2. Add the markup the script will attach to</h3>
+<p>The table gets a checkbox column, the header gets a select-all box, and the page gets a bulk bar that starts hidden and a dialog that starts closed.</p>
+<p><code>data-</code> attributes carry the route and the row id, so the script reads the page instead of hardcoding a URL.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/index.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;x-app.card&gt;
+    &lt;div id="bulk-bar" class="mb-4 hidden items-center justify-between rounded-lg border border-slate-700 bg-slate-950 px-4 py-3"&gt;
+        &lt;p class="text-sm text-slate-300"&gt;&lt;span id="bulk-count"&gt;0&lt;/span&gt; selected&lt;/p&gt;
+
+        &lt;button
+            type="button"
+            id="bulk-delete"
+            data-bulk-url="{{ route('dashboard.users.bulk-destroy') }}"
+            class="rounded-lg bg-red-500/20 px-3 py-1.5 text-sm font-semibold text-red-300"
+        &gt;
+            Delete selected
+        &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;p id="bulk-error" hidden class="mb-4 text-sm text-red-400"&gt;
+        The selected users were not deleted. Try again.
+    &lt;/p&gt;
+
+    &lt;table class="w-full text-sm"&gt;
+        &lt;thead&gt;
+            &lt;tr class="text-left text-slate-400"&gt;
+                &lt;th class="pb-3"&gt;
+                    &lt;input id="select-all-rows" type="checkbox" aria-label="Select all rows"&gt;
+                &lt;/th&gt;
+                &lt;th class="pb-3"&gt;Name&lt;/th&gt;
+                &lt;th class="pb-3"&gt;Email&lt;/th&gt;
+                &lt;th class="pb-3"&gt;Invited by&lt;/th&gt;
+                &lt;th class="pb-3"&gt;Created&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @forelse ($users as $user)
+                &lt;tr class="border-t border-slate-800" data-row-id="{{ $user-&gt;id }}"&gt;
+                    &lt;td class="py-3"&gt;
+                        &lt;input type="checkbox" data-row-checkbox value="{{ $user-&gt;id }}" aria-label="Select {{ $user-&gt;name }}"&gt;
+                    &lt;/td&gt;
+                    &lt;td class="py-3"&gt;{{ $user-&gt;name }}&lt;/td&gt;
+                    &lt;td class="py-3"&gt;{{ $user-&gt;email }}&lt;/td&gt;
+                    &lt;td class="py-3"&gt;{{ $user-&gt;inviter?-&gt;name ?? 'none' }}&lt;/td&gt;
+                    &lt;td class="py-3"&gt;{{ $user-&gt;created_at-&gt;format('Y-m-d') }}&lt;/td&gt;
+                &lt;/tr&gt;
+            @empty
+                &lt;tr&gt;
+                    &lt;td colspan="5" class="py-6 text-center text-slate-500"&gt;No users yet.&lt;/td&gt;
+                &lt;/tr&gt;
+            @endforelse
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/x-app.card&gt;
+
+&lt;dialog id="confirm-dialog" class="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100"&gt;
+    &lt;h2 class="text-lg font-semibold"&gt;Delete selected users?&lt;/h2&gt;
+    &lt;p class="mt-2 text-sm text-slate-400"&gt;They are soft deleted and can be restored by an administrator.&lt;/p&gt;
+
+    &lt;div class="mt-4 flex justify-end gap-3"&gt;
+        &lt;button type="button" id="confirm-cancel" class="rounded-lg px-3 py-1.5 text-sm text-slate-400"&gt;Cancel&lt;/button&gt;
+        &lt;button type="button" id="confirm-delete" class="rounded-lg bg-red-500 px-3 py-1.5 text-sm font-semibold text-white"&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div>
+            <h3>3. Write the script</h3>
+<p><a href="../concepts/javascript-in-laravel.html">JavaScript in Laravel</a> lives in <code>resources/js/</code> and is bundled by Vite into <code>public/build/</code>. The layout already loads it with <code>@vite</code>, so nothing else is needed to ship it.</p>
+<p>The script keeps one function that reads the checkboxes and updates the bar, and calls it after every change. One source of truth for the selection, one place that renders it.</p>
+<p>The fetch call sends the CSRF token from the meta tag in the layout. Without it the request is rejected with 419.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">javascript</span>resources/js/app.js</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-javascript">const csrfToken = () =&gt; document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+
+document.addEventListener('DOMContentLoaded', () =&gt; {
+    const rows = () =&gt; Array.from(document.querySelectorAll('[data-row-checkbox]'));
+    const selected = () =&gt; rows().filter((box) =&gt; box.checked);
+
+    const selectAll = document.getElementById('select-all-rows');
+    const bar = document.getElementById('bulk-bar');
+    const count = document.getElementById('bulk-count');
+    const deleteButton = document.getElementById('bulk-delete');
+    const dialog = document.getElementById('confirm-dialog');
+    const error = document.getElementById('bulk-error');
+
+    const sync = () =&gt; {
+        const chosen = selected();
+
+        if (selectAll) {
+            selectAll.checked = rows().length &gt; 0 &amp;&amp; chosen.length === rows().length;
+            selectAll.indeterminate = chosen.length &gt; 0 &amp;&amp; chosen.length &lt; rows().length;
+        }
+
+        if (!bar || !count) return;
+
+        count.textContent = String(chosen.length);
+        bar.classList.toggle('hidden', chosen.length === 0);
+        bar.classList.toggle('flex', chosen.length &gt; 0);
+    };
+
+    selectAll?.addEventListener('change', () =&gt; {
+        rows().forEach((box) =&gt; { box.checked = selectAll.checked; });
+        sync();
+    });
+
+    rows().forEach((box) =&gt; box.addEventListener('change', sync));
+
+    deleteButton?.addEventListener('click', () =&gt; {
+        if (selected().length &gt; 0) dialog?.showModal();
+    });
+
+    document.getElementById('confirm-cancel')?.addEventListener('click', () =&gt; dialog?.close());
+
+    document.getElementById('confirm-delete')?.addEventListener('click', async () =&gt; {
+        const ids = selected().map((box) =&gt; Number(box.value));
+
+        dialog?.close();
+        error?.setAttribute('hidden', '');
+
+        try {
+            const response = await fetch(deleteButton.dataset.bulkUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken(),
+                },
+                body: JSON.stringify({ ids }),
+            });
+
+            if (!response.ok) throw new Error(String(response.status));
+
+            rows()
+                .filter((box) =&gt; ids.includes(Number(box.value)))
+                .forEach((box) =&gt; box.closest('tr')?.remove());
+
+            sync();
+        } catch {
+            error?.removeAttribute('hidden');
+        }
+    });
+
+    sync();
+});</code></pre></div>
+            <h3>4. Keep the single delete a form</h3>
+<p>The row menu is not in this lesson, and that is deliberate. The one destructive action with a URL of its own stays a form with <code>@method('DELETE')</code>, because a form works with no script and a click handler does not.</p>
+<p>Add the delete form to each row, next to the edit link. It is the same route the controller already has.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">html</span>resources/views/dashboard/users/index.blade.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-html">&lt;td class="py-3"&gt;
+    &lt;div class="flex items-center gap-3"&gt;
+        &lt;x-app.nav-link :href="route('dashboard.users.edit', $user)"&gt;Edit&lt;/x-app.nav-link&gt;
+
+        &lt;form method="POST" action="{{ route('dashboard.users.destroy', $user) }}"&gt;
+            @csrf
+            @method('DELETE')
+            &lt;button type="submit" class="text-sm text-red-400 hover:text-red-300"&gt;Delete&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/td&gt;</code></pre></div>
+            <h3>5. Build and check the bundle</h3>
+<p>Vite writes the bundle with a content hash in the name, and <code>@vite</code> reads the manifest to print the right file. That is why a stale build is a page with no styles and no script.</p>
+<p><code>npm run dev</code> watches during development; <code>npm run build</code> writes the production bundle.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">npm run build
+ls public/build/assets | head -5</code></pre></div>
+        </section>
+        <section id="proof">
+            <h2>Proof</h2>
+<p>Five checks. The first one is the one that decides whether the rest matters.</p>
+            <h3>1. The page works with JavaScript off</h3>
+<p>Disable JavaScript in the browser, then use the page: open the list, create a user, delete one with the form button.</p>
+<p>All three must work. The checkboxes and the bulk bar are allowed to do nothing.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>The list, the create form and the single delete all work with no script running.</p>
+            </div>
+            <h3>2. Select all fills the bar</h3>
+<p>Click the header checkbox.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">npm run build</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>Every row is checked, the bar appears, and the count equals the number of rows. Unchecking one row turns the header box indeterminate.</p>
+            </div>
+            <h3>3. The bulk delete removes rows without a reload</h3>
+<p>Select two rows, confirm, and watch the network panel.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">php artisan serve</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>One <code>POST /dashboard/users/bulk-destroy</code> returning 302 or 200, and the two rows disappear with the count reset to 0.</p>
+            </div>
+            <h3>4. The script is actually loaded</h3>
+<p>Read the page source for the module tag Vite prints.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash">curl -s "http://127.0.0.1:8000/dashboard/users" | grep -o '&lt;script[^&gt;]*app-[^&gt;]*&gt;'</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A script tag pointing at <code>/build/assets/app-&lt;hash&gt;.js</code>.</p>
+            </div>
+            <h3>5. A failed request is visible</h3>
+<p>Stop the server, or exhaust the bulk limiter from lesson 08, and try again. The page must say so instead of pretending.</p>
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">bash</span>terminal</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-bash"># 11 bulk deletes in a minute hits the limit
+for i in $(seq 1 11); do
+  curl -s -o /dev/null -w "%{http_code} " -X POST "http://127.0.0.1:8000/dashboard/users/bulk-destroy" \
+    -H "Content-Type: application/json" -H "Accept: application/json" -d '{"ids":[999999]}'
+done
+echo</code></pre></div>
+            <div class="callout">
+                <div class="callout-title">A pass looks like</div>
+                <p>A 429 at the end, and the red message on the page when the same thing happens in the browser.</p>
+            </div>
+        </section>
+        <section id="review">
+            <h2>What gets checked when you send it back</h2>
+            <ul>
+                <li>Every route the script calls also has a form that works without it.</li>
+                <li>No URL is hardcoded in the script; it comes from a <code>data-</code> attribute.</li>
+                <li>The CSRF token comes from the meta tag.</li>
+                <li>A failed request is shown, not swallowed.</li>
+                <li>The bundle is built and referenced through <code>@vite</code>.</li>
+                <li>No framework was added for four behaviours.</li>
+            </ul>
+        </section>
+        <section id="next">
+            <h2>Next</h2>
+            <p>Lesson 12 is the proof: factories, feature tests and a query count test that fails when somebody adds a lazy load.</p>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>

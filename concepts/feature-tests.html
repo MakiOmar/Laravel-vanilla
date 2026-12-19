@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feature tests | Laravel Vanilla</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-dot"></span><span>Laravel Vanilla Docs</span></div>
+        <div class="nav-group">
+            <div class="nav-group-title">Course</div>
+            <a class="nav-link" href="../index.html#course">Course index</a>
+            <a class="nav-link" href="../lessons/01-foundations.html">01. Foundations and guardrails</a>
+            <a class="nav-link" href="../lessons/02-schema.html">02. Schema and indexes</a>
+            <a class="nav-link" href="../lessons/03-read-path.html">03. The read path</a>
+            <a class="nav-link" href="../lessons/04-routes.html">04. Routes and the thin controller</a>
+            <a class="nav-link" href="../lessons/05-validation.html">05. Validation</a>
+            <a class="nav-link" href="../lessons/06-authorization.html">06. Authorization</a>
+            <a class="nav-link" href="../lessons/07-write-path.html">07. The write path</a>
+            <a class="nav-link" href="../lessons/08-rate-limiting.html">08. Rate limiting</a>
+            <a class="nav-link" href="../lessons/09-caching.html">09. Caching and public endpoints</a>
+            <a class="nav-link" href="../lessons/10-ui.html">10. The UI</a>
+            <a class="nav-link" href="../lessons/11-interactivity.html">11. Interactivity</a>
+            <a class="nav-link" href="../lessons/12-proof.html">12. Proof</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Concepts</div>
+            <a class="nav-link" href="php-and-laravel.html">PHP and Laravel</a>
+            <a class="nav-link" href="composer-and-artisan.html">Composer and Artisan</a>
+            <a class="nav-link" href="project-structure.html">Project structure</a>
+            <a class="nav-link" href="strict-types.html">strict_types</a>
+            <a class="nav-link" href="strict-mode.html">Strict mode</a>
+            <a class="nav-link" href="service-provider.html">Service provider</a>
+            <a class="nav-link" href="environment-and-config.html">Environment and config</a>
+            <a class="nav-link" href="migrations.html">Migrations</a>
+            <a class="nav-link" href="eloquent-model.html">Eloquent model</a>
+            <a class="nav-link" href="indexes.html">Indexes</a>
+            <a class="nav-link" href="foreign-keys.html">Foreign keys</a>
+            <a class="nav-link" href="soft-deletes.html">Soft deletes</a>
+            <a class="nav-link" href="eloquent-query-builder.html">Eloquent query builder</a>
+            <a class="nav-link" href="n-plus-one.html">The N+1 problem</a>
+            <a class="nav-link" href="eager-loading.html">Eager loading</a>
+            <a class="nav-link" href="pagination.html">Pagination</a>
+            <a class="nav-link" href="query-count-test.html">Query count test</a>
+            <a class="nav-link" href="routing.html">Routing</a>
+            <a class="nav-link" href="controllers.html">Controllers</a>
+            <a class="nav-link" href="resource-routes.html">Resource routes</a>
+            <a class="nav-link" href="route-model-binding.html">Route model binding</a>
+            <a class="nav-link" href="http-verbs.html">HTTP verbs</a>
+            <a class="nav-link" href="form-requests.html">Form requests</a>
+            <a class="nav-link" href="validation-rules.html">Validation rules</a>
+            <a class="nav-link" href="prepare-for-validation.html">prepareForValidation</a>
+            <a class="nav-link" href="authentication.html">Authentication</a>
+            <a class="nav-link" href="authorization.html">Authorization</a>
+            <a class="nav-link" href="policies.html">Policies</a>
+            <a class="nav-link" href="gates.html">Gates</a>
+            <a class="nav-link" href="rbac.html">RBAC</a>
+            <a class="nav-link" href="actions.html">Actions</a>
+            <a class="nav-link" href="database-transactions.html">Database transactions</a>
+            <a class="nav-link" href="queues.html">Queues</a>
+            <a class="nav-link" href="jobs.html">Jobs</a>
+            <a class="nav-link" href="events-and-listeners.html">Events and listeners</a>
+            <a class="nav-link" href="middleware.html">Middleware</a>
+            <a class="nav-link" href="rate-limiting.html">Rate limiting</a>
+            <a class="nav-link" href="named-limiters.html">Named limiters</a>
+            <a class="nav-link" href="caching.html">Caching</a>
+            <a class="nav-link" href="cache-keys.html">Cache keys</a>
+            <a class="nav-link" href="cache-invalidation.html">Cache invalidation</a>
+            <a class="nav-link" href="http-cache-headers.html">HTTP cache headers</a>
+            <a class="nav-link" href="noindex.html">noindex</a>
+            <a class="nav-link" href="blade.html">Blade</a>
+            <a class="nav-link" href="blade-components.html">Blade components</a>
+            <a class="nav-link" href="component-props.html">Component props</a>
+            <a class="nav-link" href="layouts.html">Layouts</a>
+            <a class="nav-link" href="javascript-in-laravel.html">JavaScript in Laravel</a>
+            <a class="nav-link" href="progressive-enhancement.html">Progressive enhancement</a>
+            <a class="nav-link active" href="feature-tests.html" aria-current="page">Feature tests</a>
+            <a class="nav-link" href="assertions.html">Assertions</a>
+            <a class="nav-link" href="factories.html">Factories</a>
+            <a class="nav-link" href="query-log.html">Query log</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Reference</div>
+            <a class="nav-link" href="../index.html#strict-mode">Strict mode vs Spatie roles</a>
+            <a class="nav-link" href="../index.html#query-invariance">Query count invariance</a>
+            <a class="nav-link" href="../index.html#rate-limits">Named rate limiters</a>
+            <a class="nav-link" href="../index.html#testing">Feature tests</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <span class="badge">Concept</span>
+            <h1>Feature tests</h1>
+            <p>A feature test sends a request through the whole application and asserts what came back and what was written.</p>
+        </header>
+        <section id="what">
+            <h2>What it is</h2>
+<p>The test extends <code>Tests\TestCase</code> and calls <code>$this-&gt;get()</code>, <code>$this-&gt;post()</code> or <code>$this-&gt;delete()</code> with a URL. The full stack runs: middleware, route, controller, policy, view.</p>
+<p><code>RefreshDatabase</code> migrates a clean database for each test, so tests never share state. <code>actingAs($user)</code> signs a user in.</p>
+<p>The response object carries the assertions: status, headers, body, session, and the database after the request.</p>
+        </section>
+        <section id="why">
+            <h2>Why it matters</h2>
+<p>It is the only test that proves a route is reachable and allowed. A unit test on the action passes while the middleware refuses everyone.</p>
+<p>It also fails when a later change breaks an earlier lesson, which is the whole reason a suite exists.</p>
+        </section>
+        <section id="example">
+            <h2>A minimal example</h2>
+
+            <div class="code-block"><div class="code-header"><span><span class="code-lang">php</span>tests/Feature/UserListPageTest.php</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-php">public function test_a_guest_is_redirected_to_the_login_page(): void
+{
+    $this-&gt;get('/dashboard/users')-&gt;assertRedirect('/login');
+}</code></pre></div>
+        </section>
+        <section id="mistake">
+            <h2>The mistake people make</h2>
+<p>The mistake is one giant test that posts, edits, deletes and asserts everything. When it fails, the name says nothing and the line points into the middle of a sequence.</p>
+        </section>
+        <section id="appears">
+            <h2>Where it appears in this course</h2>
+            <ul>
+                <li><a href="../lessons/12-proof.html">Lesson 12: Proof</a></li>
+            </ul>
+        </section>
+        <section id="related">
+            <h2>Related concepts</h2>
+            <ul>
+                <li><a href="assertions.html">Assertions</a></li>
+                <li><a href="factories.html">Factories</a></li>
+                <li><a href="query-count-test.html">Query count test</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script>if (window.hljs) { hljs.highlightAll(); }</script>
+</body>
+</html>
